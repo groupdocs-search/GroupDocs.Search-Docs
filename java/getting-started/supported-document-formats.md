@@ -50,7 +50,7 @@ The following table contains file formats supported by GroupDocs.Search for Java
 | [EPUB](https://docs.fileformat.com/ebook/epub/) | Open eBook File | Content and metadata | 2.0, 3.0, 3.1 |   |
 | [FB2](https://docs.fileformat.com/ebook/fb2/) | FictionBook 2.0 File | Content and metadata | 2.0 |   |
 
-## Speadsheet
+## Spreadsheet
 
 | Document Type | Document Type Description | Searchable Data | Supported Versions | Notes |
 | --- | --- | --- | --- | --- | --- |

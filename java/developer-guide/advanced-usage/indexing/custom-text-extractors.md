@@ -51,7 +51,7 @@ public class LogExtractor implements IFieldExtractor
 }
 ```
 
-The next example shows how to use the custorm extractor for indexing.
+The next example shows how to use the custom extractor for indexing.
 
 
 

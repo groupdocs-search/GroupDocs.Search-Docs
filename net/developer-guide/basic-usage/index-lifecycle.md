@@ -16,7 +16,7 @@ Please note that the index life cycle does not consider the events of loading an
 
 ![](/search/net/images/index-lifecycle.png)
 
-After creation a new index, it is in the Empty state.
+After creating a new index, it is in the Empty state.
 
 When adding documents (method [Add](https://reference.groupdocs.com/search/net/groupdocs.search/index/add/)) to the index and completing the indexing operation, the index is in the Actual state, the index is ready to process search queries.
 

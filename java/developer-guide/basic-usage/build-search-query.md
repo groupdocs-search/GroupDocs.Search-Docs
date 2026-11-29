@@ -127,7 +127,7 @@ SearchResult result = index.search(query); // Search for documents whose paths c
 
 ## Phrase search query
 
-Another type of query - a phrase search query - allows you to search entire phrases in documents. Detailed information on the phase search is on the page [Phrase search]({{< ref "search/java/developer-guide/advanced-usage/searching/phrase-search.md" >}}). An example of the phrase search is presented below.
+Another type of query - a phrase search query - allows you to search entire phrases in documents. Detailed information on the phrase search is on the page [Phrase search]({{< ref "search/java/developer-guide/advanced-usage/searching/phrase-search.md" >}}). An example of the phrase search is presented below.
 
 
 
