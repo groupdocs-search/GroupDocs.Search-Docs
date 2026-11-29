@@ -36,7 +36,7 @@ const result = index.search(query, options);
 
 ## File path filters
 
-The first supported type of search document filters allows you to set a regular expression for getting those documents whose full paths match the specified pattern. This type of filters uses the **java.util.regex.Pattern** class to compare with a pattern.
+The first supported type of search document filters allows you to set a regular expression for getting those documents whose full paths match the specified pattern. This type of filter uses the **java.util.regex.Pattern** class to compare with a pattern.
 
 ```javascript
 // The filter returns only files that contain the word 'Lorem' in their paths, not case sensitive
