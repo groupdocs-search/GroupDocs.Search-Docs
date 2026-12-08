@@ -32,14 +32,9 @@ The measured quality and speed of these functions are given in [Quality and perf
 
 ## What to connect
 
-### Packages
+### Package
 
-| Package | What it has | When it is needed |
-| --- | --- | --- |
-| GroupDocs.Search | All the functions of the AI search, the tokenizers and the models themselves, and the client of the services of language models. | Always. It has no new dependencies. |
-| GroupDocs.Search.AI.Onnx | The [OnnxModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxmodelruntime/) class, which runs the neural networks of the models by ONNX Runtime. | To encode the documents by a neural terms model, and to use a neural model of vectors or a reranker. |
-
-See [Installation]({{< ref "search/net/getting-started/installation.md#packages-of-the-ai-search" >}}) for the dependencies of the packages.
+All the functions of the AI search are a part of the GroupDocs.Search package: the tokenizers and the models themselves, the client of the services of language models, and the [OnnxModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxmodelruntime/) class, which runs the neural networks of the models by ONNX Runtime. NuGet installs ONNX Runtime for the processor with the package; a video card needs one more package, see [ONNX Runtime]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime" >}}). See [Installation]({{< ref "search/net/getting-started/installation.md#ai-search" >}}) for the dependencies of the package.
 
 ### Models
 
@@ -53,7 +48,7 @@ The functions can be enabled step by step, as the application is ready to connec
 | --- | --- | --- |
 | 0 | Only GroupDocs.Search. | The order of the results of the usual search by relevance ([BM25]({{< ref "search/net/developer-guide/advanced-usage/searching/search-options.md#resultorder-property" >}})); the ranked search by the text channel with passages. |
 | 1 | A word vectors model, a file of 55 MB. No runtime is needed. | The ranked search by meaning and between languages; the semantic expansion of queries; the sorting of documents into categories without a language model. |
-| 2 | The GroupDocs.Search.AI.Onnx package, ONNX Runtime and a neural terms model. | The neural terms channel, which gives the best quality within one language. With the same runtime: a neural model of vectors instead of the word vectors model, and a reranker. |
+| 2 | A neural terms model, which ONNX Runtime runs: it is installed with GroupDocs.Search. | The neural terms channel, which gives the best quality within one language. With the same runtime: a neural model of vectors instead of the word vectors model, and a reranker. |
 | 3 | A language model. | Translation of requests into queries, answers with citations, sorting of the documents that the index channels are not sure about, suggestion of synonyms. |
 
 Stage 3 does not need stages 1 and 2: the answers with citations work in any index that stores the text of its documents.

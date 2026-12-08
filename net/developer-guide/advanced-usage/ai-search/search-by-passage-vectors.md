@@ -19,7 +19,7 @@ Unlike a neural terms model, a model of vectors is needed by every search, becau
 | Model | Class | What it needs |
 | --- | --- | --- |
 | A word vectors model | [WordVectorEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/wordvectorembedder/) | A model package of 55 MB. No neural network, no runtime and no service. |
-| A neural model of vectors | [NeuralTextEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/neuraltextembedder/) | A model package, the GroupDocs.Search.AI.Onnx package and ONNX Runtime, for the encoding and for the searches. |
+| A neural model of vectors | [NeuralTextEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/neuraltextembedder/) | A model package and ONNX Runtime, which is installed with GroupDocs.Search, for the encoding and for the searches. |
 | A model of your application or of a service | An implementation of the [ITextEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/itextembedder/) interface | The model or the service. |
 
 ## Word vectors model
@@ -79,7 +79,7 @@ The same model package serves the [semantic expansion of queries]({{< ref "searc
 
 A neural model of vectors reads a text as a whole, with the order of its words, so it can describe the meaning of a text more exactly than a mean of word vectors. It is also much slower: a neural network is run for every passage during the encoding and for every query during a search.
 
-The library divides the text into tokens itself, and a runtime runs the network, see [ONNX Runtime adapter]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime-adapter" >}}). The simplest way is the [AddModel](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/addmodel/) method: for a model package of the [PassageVectors](https://reference.groupdocs.com/search/net/groupdocs.search.ai/modelrole/) role, it creates a [NeuralTextEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/neuraltextembedder/) object and sets it to the [Embedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/embedder/) property. The index releases the object when another model takes its place and when the index is disposed.
+The library divides the text into tokens itself, and a runtime runs the network, see [ONNX Runtime]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime" >}}). The simplest way is the [AddModel](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/addmodel/) method: for a model package of the [PassageVectors](https://reference.groupdocs.com/search/net/groupdocs.search.ai/modelrole/) role, it creates a [NeuralTextEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/neuraltextembedder/) object and sets it to the [Embedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/embedder/) property. The index releases the object when another model takes its place and when the index is disposed.
 
 **C#**
 

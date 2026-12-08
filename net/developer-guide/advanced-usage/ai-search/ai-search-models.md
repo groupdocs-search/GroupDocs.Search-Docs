@@ -3,7 +3,7 @@ id: ai-search-models
 url: search/net/ai-search-models
 title: Models for AI search
 weight: 2
-description: "This article describes the models that GroupDocs.Search for .NET uses for the search by meaning: the roles of the models, the tested models, model packages and their preparation, and the ONNX Runtime adapter that runs neural networks."
+description: "This article describes the models that GroupDocs.Search for .NET uses for the search by meaning: the roles of the models, the tested models, model packages and their preparation, and ONNX Runtime, which runs neural networks."
 keywords: model package, neural sparse model, embedding model, reranker, ONNX Runtime, OnnxModelRuntime, multilingual-e5-small, static embeddings, CUDA, DirectML
 productName: GroupDocs.Search for .NET
 hideChildren: False
@@ -139,19 +139,32 @@ Prepare only the models of the [stages]({{< ref "search/net/developer-guide/adva
 
 A package is a plain folder. Copy it to the computers of your application as it is, with the `NOTICE.txt` file and the license of the model.
 
-## ONNX Runtime adapter
+## ONNX Runtime
 
-The library does not run neural networks itself. A network is run by a runtime: an object that implements the [IModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai/imodelruntime/) interface and is set by the [Runtime](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/runtime/) property of the index. The GroupDocs.Search.AI.Onnx package provides such an object, the [OnnxModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxmodelruntime/) class of the `GroupDocs.Search.AI.Onnx` namespace, which runs the networks by [ONNX Runtime](https://onnxruntime.ai/).
+A neural network is run by a runtime: an object that implements the [IModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai/imodelruntime/) interface and is set by the [Runtime](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/runtime/) property of the index. The library has such a runtime, the [OnnxModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxmodelruntime/) class of the `GroupDocs.Search.AI.Onnx` namespace, which runs the networks by [ONNX Runtime](https://onnxruntime.ai/).
 
-The package references only the managed part of ONNX Runtime. The application adds the package with the native library for its device:
+The GroupDocs.Search package depends on ONNX Runtime for the processor, so the networks are computed on the processor with no other package. To compute on a video card, add the package of ONNX Runtime for it:
 
-| Device | NuGet package of the application | Value of [OnnxExecutionProvider](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxexecutionprovider/) |
+| Device | NuGet package | Value of [OnnxExecutionProvider](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxexecutionprovider/) |
 | --- | --- | --- |
-| Processor | Microsoft.ML.OnnxRuntime | [Cpu](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxexecutionprovider/), the default |
+| Processor | Microsoft.ML.OnnxRuntime, installed with GroupDocs.Search | [Cpu](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxexecutionprovider/), the default |
 | Video card of NVIDIA through CUDA | Microsoft.ML.OnnxRuntime.Gpu, with the libraries of CUDA and cuDNN | [Cuda](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxexecutionprovider/) |
 | Video card of any vendor through DirectML, on Windows | Microsoft.ML.OnnxRuntime.DirectML | [DirectML](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxexecutionprovider/) |
 
 The version of ONNX Runtime must be 1.22.1 or later.
+
+The package of a video card has its own native library of ONNX Runtime, which computes on the processor too, with the same file name as the library of the processor. Exclude the library of the processor, so that the application gets the library of the video card whatever the settings of its build and publishing are. Use the same version for both packages of ONNX Runtime:
+
+```xml
+<ItemGroup>
+  <PackageReference Include="GroupDocs.Search" Version="26.12.0" />
+  <PackageReference Include="Microsoft.ML.OnnxRuntime.Gpu" Version="1.22.1" />
+  <!-- The native library of the processor that comes with GroupDocs.Search would replace the library of the video card -->
+  <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.22.1" ExcludeAssets="all" />
+</ItemGroup>
+```
+
+ExcludeAssets is a setting of the PackageReference format: a project that lists its packages in packages.config is migrated to PackageReference first.
 
 **C#**
 
@@ -187,7 +200,7 @@ The properties of the [OnnxModelRuntime](https://reference.groupdocs.com/search/
 
 The properties are read when a network is opened, and a change does not affect the networks that are already open. One runtime object can serve several indexes and several models.
 
-If the native library of ONNX Runtime is not found or does not support the chosen device, the operation that first needs the network throws [InvalidOperationException](https://learn.microsoft.com/dotnet/api/system.invalidoperationexception).
+If the native library of ONNX Runtime is not found or does not support the chosen device, the operation that first needs the network throws [InvalidOperationException](https://learn.microsoft.com/dotnet/api/system.invalidoperationexception), and its message tells what to add or exclude.
 
 ### Which operations need the runtime
 
@@ -196,7 +209,7 @@ If the native library of ONNX Runtime is not found or does not support the chose
 | Encoding of the documents | Runtime | No runtime | Runtime | Not used |
 | Ranked search | Not needed: the query is encoded by a table that the index keeps | No runtime; the model converts the query | Runtime; the model converts the query | Runtime, if the search uses the reranker |
 
-Therefore, an index that is encoded by a neural terms model, alone or with a word vectors model, is searched on a computer that has neither ONNX Runtime nor the file of the network.
+Therefore, an index that is encoded by a neural terms model, alone or with a word vectors model, is searched without a runtime and without the file of the network.
 
 ## More resources
 

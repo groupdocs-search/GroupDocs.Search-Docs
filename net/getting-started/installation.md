@@ -4,7 +4,7 @@ url: search/net/installation
 title: Installation
 weight: 5
 description: "This article describes how to install GroupDocs.Search for .NET from NuGet or from the official GroupDocs website."
-keywords: install, NuGet, GroupDocs.Search, runtime packages, GroupDocs.Search.NETFramework, Package Manager, .NET CLI
+keywords: install, NuGet, GroupDocs.Search, runtime packages, GroupDocs.Search.NETFramework, Package Manager, .NET CLI, AI search, ONNX Runtime
 productName: GroupDocs.Search for .NET
 hideChildren: False
 ---
@@ -63,22 +63,16 @@ Since version 26.11, GroupDocs.Search for .NET is published on NuGet as the [Gro
 
 The API of the library is the same in all runtime packages. A runtime package can also be installed directly instead of the GroupDocs.Search package.
 
-#### Packages of the AI search
+#### AI search
 
-Since version 26.12, one more package provides an optional part of the [AI search]({{< ref "search/net/developer-guide/advanced-usage/ai-search/_index.md" >}}): it runs the neural networks of the models. The GroupDocs.Search package does not depend on it: an application that does not use the neural models does not need it.
+Since version 26.12, the GroupDocs.Search package contains all the functions of the [AI search]({{< ref "search/net/developer-guide/advanced-usage/ai-search/_index.md" >}}), including the [OnnxModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxmodelruntime/) class, which runs the neural networks of the models: no other package is needed. The runtime packages depend on ONNX Runtime 1.22.1 or later, and NuGet installs it with them:
 
-| Package | What it provides | Dependencies |
-| --- | --- | --- |
-| [GroupDocs.Search.AI.Onnx](https://www.nuget.org/packages/GroupDocs.Search.AI.Onnx) | Runs the neural networks of the models of the search by meaning by ONNX Runtime. | GroupDocs.Search; Microsoft.ML.OnnxRuntime.Managed 1.22.1 or later |
+| Package | What it provides |
+| --- | --- |
+| [Microsoft.ML.OnnxRuntime](https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime) | The native library of ONNX Runtime for the processor. |
+| [Microsoft.ML.OnnxRuntime.Managed](https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime.Managed) | The managed part of ONNX Runtime, which the library calls. |
 
-The package has the builds for the same target frameworks as the library, and its version is the version of the library.
-
-The GroupDocs.Search.AI.Onnx package references only the managed part of ONNX Runtime. Add the package with the native library of ONNX Runtime for your device to the application: Microsoft.ML.OnnxRuntime for a processor, Microsoft.ML.OnnxRuntime.Gpu for a video card of NVIDIA, or Microsoft.ML.OnnxRuntime.DirectML for DirectML on Windows; see [Models for AI search]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime-adapter" >}}).
-
-```
-dotnet add package GroupDocs.Search.AI.Onnx
-dotnet add package Microsoft.ML.OnnxRuntime
-```
+To compute the networks on a video card, add the package of ONNX Runtime for it, Microsoft.ML.OnnxRuntime.Gpu or Microsoft.ML.OnnxRuntime.DirectML, and exclude the native library of the processor; see [Models for AI search]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime" >}}).
 
 The language models need no package: the services with the chat completions API, such as OpenAI, Azure OpenAI, Ollama and LM Studio, are connected by the GroupDocs.Search package itself; see [Language models]({{< ref "search/net/developer-guide/advanced-usage/ai-search/language-models.md" >}}).
 

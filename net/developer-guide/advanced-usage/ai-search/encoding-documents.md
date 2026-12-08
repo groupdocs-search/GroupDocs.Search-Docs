@@ -73,7 +73,7 @@ The [Encode](https://reference.groupdocs.com/search/net/groupdocs.search.ai/inde
 | --- | --- | --- |
 | [Cancellation](https://reference.groupdocs.com/search/net/groupdocs.search.ai/encodingoptions/cancellation/) | The object for cancelling the operation. | null |
 | [MaxDocumentCount](https://reference.groupdocs.com/search/net/groupdocs.search.ai/encodingoptions/maxdocumentcount/) | The greatest number of the documents that a call encodes; 0 means no limit. A file of an archive counts as a document. | 0 |
-| [Threads](https://reference.groupdocs.com/search/net/groupdocs.search.ai/encodingoptions/threads/) | The number of the threads that read the stored text and divide it into passages while the model encodes the passages that are ready, from 1 to 64. The result does not depend on the number. The network itself is computed by the threads of the runtime, see [ThreadCount]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime-adapter" >}}). | 1 |
+| [Threads](https://reference.groupdocs.com/search/net/groupdocs.search.ai/encodingoptions/threads/) | The number of the threads that read the stored text and divide it into passages while the model encodes the passages that are ready, from 1 to 64. The result does not depend on the number. The network itself is computed by the threads of the runtime, see [ThreadCount]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime" >}}). | 1 |
 
 The encoding by a neural network is a long operation, see [Speed and size](#speed-and-size). It saves its work in parts, so it can be stopped and continued:
 

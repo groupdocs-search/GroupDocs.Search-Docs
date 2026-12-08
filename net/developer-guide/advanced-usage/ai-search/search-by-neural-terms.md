@@ -22,7 +22,7 @@ The neural terms are the [NeuralTerms](https://reference.groupdocs.com/search/ne
 
 ## Encoding and searching
 
-You need a neural terms [model package]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md" >}}), the GroupDocs.Search.AI.Onnx package and ONNX Runtime. The index must [store the text]({{< ref "search/net/developer-guide/advanced-usage/indexing/storing-text-of-indexed-documents.md" >}}) of its documents.
+You need a neural terms [model package]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md" >}}); its network is run by ONNX Runtime, which is installed with the GroupDocs.Search package. The index must [store the text]({{< ref "search/net/developer-guide/advanced-usage/indexing/storing-text-of-indexed-documents.md" >}}) of its documents.
 
 **C#**
 
@@ -52,7 +52,7 @@ foreach (RankedDocument document in result)
 }
 ```
 
-An application that only searches opens the encoded index and searches. It needs neither the model package nor the GroupDocs.Search.AI.Onnx package.
+An application that only searches opens the encoded index and searches. It needs neither the model package nor a runtime.
 
 **C#**
 

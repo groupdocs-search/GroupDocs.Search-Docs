@@ -29,7 +29,7 @@ The reranker scores the passages that the search has, so the documents need pass
 
 ## Neural reranker
 
-The library has a reranker of its own, the [NeuralReranker](https://reference.groupdocs.com/search/net/groupdocs.search.ai/neuralreranker/) class: a neural network of a [model package]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md" >}}) of the [Reranker](https://reference.groupdocs.com/search/net/groupdocs.search.ai/modelrole/) role. The library divides the texts into tokens, and a runtime runs the network, see [ONNX Runtime adapter]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime-adapter" >}}).
+The library has a reranker of its own, the [NeuralReranker](https://reference.groupdocs.com/search/net/groupdocs.search.ai/neuralreranker/) class: a neural network of a [model package]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md" >}}) of the [Reranker](https://reference.groupdocs.com/search/net/groupdocs.search.ai/modelrole/) role. The library divides the texts into tokens, and a runtime runs the network, see [ONNX Runtime]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime" >}}).
 
 The [AddModel](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/addmodel/) method creates the object for such a package and sets it to the [Reranker](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/reranker/) property. The following example reranks the passages in an index whose documents are not encoded.
 
