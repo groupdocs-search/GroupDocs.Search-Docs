@@ -12,7 +12,7 @@ Extracting data from documents is the most resource-intensive operation of the i
 
 Extracting data from documents in a separate process also solves another problem: a document whose extraction exceeds the allocated time limit is interrupted at once.
 
-To extract data from documents in a separate process, you need to configure the appropriate indexing options and create a simple console application project that the GroupDocs.Search library will run in a separate process as a data extraction service. The console application project for data extraction must have the GroupDocs.Search library as a dependency, as does the main project using the library. Since version 26.11, both projects must use the same version of the library: the processes exchange requests that a console application built with an earlier version does not answer. The console application project code is presented in the following listing.
+To extract data from documents in a separate process, you need to configure the appropriate indexing options and create a simple console application project that the GroupDocs.Search library will run in a separate process as a data extraction service. The console application project for data extraction must have the GroupDocs.Search library as a dependency, as does the main project using the library. Since version 26.11, both projects must use the same version of the library: the processes exchange requests that a console application built with an earlier version does not answer. For example, a console application built with version 26.11 cannot read the extraction options of version 26.12, which carry the minimal size of the embedded images. The console application project code is presented in the following listing.
 
 **C#**
 

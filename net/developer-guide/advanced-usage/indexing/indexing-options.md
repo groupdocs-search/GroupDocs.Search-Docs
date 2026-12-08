@@ -4,7 +4,7 @@ url: search/net/indexing-options
 title: Indexing options
 weight: 15
 description: "This page contains a description of all the properties of the IndexingOptions class."
-keywords: IndexingOptions, indexing options, cancellation, asynchronous indexing, indexing threads, separate process
+keywords: IndexingOptions, indexing options, cancellation, asynchronous indexing, indexing threads, separate process, AutoDetectEncoding, MinEmbeddedImageSize
 productName: GroupDocs.Search for .NET
 hideChildren: False
 ---
@@ -77,7 +77,7 @@ index.Add(documentFolder, options);
 
 ## AutoDetectEncoding property
 
-The [AutoDetectEncoding](https://reference.groupdocs.com/search/net/groupdocs.search.options/baseoptions/autodetectencoding/) property is a flag that allows you to automatically detect the following encodings of text files during indexing: UTF-32 LE, UTF-32 BE, UTF-16 LE, UTF-16 BE, UTF-8, UTF-7. By default, the encoding auto detection of text files is disabled. But in any case, the encoding of a text file can be set during indexing when the [FileIndexing](https://reference.groupdocs.com/search/net/groupdocs.search.events/eventhub/fileindexing/) event is raised. Detailed information on detecting and setting the encoding of text files is presented on the page [Text file encoding detection]({{< ref "search/net/developer-guide/advanced-usage/indexing/text-file-encoding-detection.md" >}}).
+The [AutoDetectEncoding](https://reference.groupdocs.com/search/net/groupdocs.search.options/baseoptions/autodetectencoding/) property is a flag that allows you to automatically detect the encoding of text files during indexing. Since version 26.12, the library detects the encoding of the plain texts (.txt, .log, .md, .csv, .tsv) by their bytes: the byte order marks, UTF-8, UTF-16 and UTF-32 without a byte order mark, the multibyte encodings of Chinese, Japanese and Korean, and 51 single-byte code pages, such as Windows-1251, KOI8-R and ISO-8859-2; the documents of the other formats are not opened for the detection. Before, the following encodings were detected: UTF-32 LE, UTF-32 BE, UTF-16 LE, UTF-16 BE, UTF-8, UTF-7. By default, the encoding auto detection of text files is disabled. But in any case, the encoding of a text file can be set during indexing when the [FileIndexing](https://reference.groupdocs.com/search/net/groupdocs.search.events/eventhub/fileindexing/) event is raised. Detailed information on detecting and setting the encoding of text files is presented on the page [Text file encoding detection]({{< ref "search/net/developer-guide/advanced-usage/indexing/text-file-encoding-detection.md" >}}).
 
 ## Encoding property
 
@@ -192,6 +192,35 @@ The [ImageIndexingOptions](https://reference.groupdocs.com/search/net/groupdocs.
 * The [EnabledForSeparateImages](https://reference.groupdocs.com/search/net/groupdocs.search.options/imageindexingoptions/enabledforseparateimages/) property sets a value indicating whether to index separate image files. The default value is false.
 * The [EnabledForEmbeddedImages](https://reference.groupdocs.com/search/net/groupdocs.search.options/imageindexingoptions/enabledforembeddedimages/) property sets a value indicating whether to index embedded images (for example, images in a DOCX document). The default value is false.
 * The [EnabledForContainerItemImages](https://reference.groupdocs.com/search/net/groupdocs.search.options/imageindexingoptions/enabledforcontaineritemimages/) property sets a value indicating whether to index images that are items in a container (ZIP archive, OST/PST storage). The default value is false.
+
+## MinEmbeddedImageSize property
+
+The [MinEmbeddedImageSize](https://reference.groupdocs.com/search/net/groupdocs.search.options/baseoptions/minembeddedimagesize/) property, available since version 26.12, sets the minimal width and height, in pixels, of an embedded image that is processed. An image embedded in a document whose width or height is less, such as a tracking pixel, a spacer, a separator line or a bullet, is not recognized by [OCR]({{< ref "search/net/developer-guide/advanced-usage/indexing/ocr-support.md" >}}), is not indexed for the [reverse image search]({{< ref "search/net/developer-guide/advanced-usage/searching/reverse-image-search.md" >}}) and is not passed to the [ImagePreparing](https://reference.groupdocs.com/search/net/groupdocs.search.events/eventhub/imagepreparing/) event. The default value is 16. The value 0 processes every embedded image, and a negative value throws ArgumentOutOfRangeException.
+
+The rule applies to the images embedded in the documents of all formats, in e-mail messages and in the documents inside containers. Separate image files and the image files of containers, such as a PNG file in a ZIP archive, are processed whatever their size. A vector image is measured at 96 pixels per inch: EMF, WMF and PICT images by their frames, SVG images by their width and height in absolute units or else by their view box. An image whose size cannot be read, such as an SVG image of a relative size without a view box, is processed. The ordinal numbers of the other images of a document do not change.
+
+In version 26.11 and earlier versions, the embedded images were processed whatever their size: set the value to 0 to keep that behavior. The property is inherited from the [BaseOptions](https://reference.groupdocs.com/search/net/groupdocs.search.options/baseoptions/) class by the [UpdateOptions](https://reference.groupdocs.com/search/net/groupdocs.search.options/updateoptions/), [ExtractionOptions](https://reference.groupdocs.com/search/net/groupdocs.search.options/extractionoptions/), [TextOptions](https://reference.groupdocs.com/search/net/groupdocs.search.options/textoptions/) and [HighlightOptions](https://reference.groupdocs.com/search/net/groupdocs.search.options/highlightoptions/) classes. The text options use it when the text of a document that is not stored in the index is extracted again, so set the same value for them as for the indexing.
+
+The following example demonstrates how to recognize the text of the embedded images of at least 64 by 64 pixels only.
+
+**C#**
+
+```csharp
+string indexFolder = @"c:\MyIndex\";
+string documentFolder = @"c:\MyDocuments\";
+
+// Creating an index
+Index index = new Index(indexFolder);
+
+// Setting the indexing options
+IndexingOptions options = new IndexingOptions();
+options.OcrIndexingOptions.EnabledForEmbeddedImages = true;
+options.OcrIndexingOptions.OcrConnector = new AsposeOcrConnector(); // See the OCR support page
+options.MinEmbeddedImageSize = 64; // Skipping the embedded images that are smaller than 64 x 64 pixels
+
+// Indexing documents from the specified folder
+index.Add(documentFolder, options);
+```
 
 ## More resources
 

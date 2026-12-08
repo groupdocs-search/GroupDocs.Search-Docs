@@ -25,6 +25,17 @@ Following are the indexing limitations of the evaluation version of the **GroupD
 *   New documents can be added to an index during update only while the total number of indexed documents is less than 100. The files deleted from the indexed folders make room for new ones. Since version 26.11, the update leaves out the new files that do not fit into the limit, as adding does.
 *   Indexes can be merged only if the total number of documents in the current index and in the merged indexes does not exceed 100. Otherwise, the [Merge](https://reference.groupdocs.com/search/net/groupdocs.search/index/merge/) method throws [LicenseRestrictionException](https://reference.groupdocs.com/search/net/groupdocs.search.exceptions/licenserestrictionexception/).
 
+### Text Extraction Limitations
+
+In the evaluation mode, only a part of the data of a document is extracted and indexed:
+
+*   the first 20 lines of the text of a document, at most 1600 characters, and the first 5 pages of a PDF document;
+*   the first 5 metadata fields of a document;
+*   the images of the extracted part of a document, at most 5 for most formats;
+*   the first 100 attachments, messages or embedded objects of a document, for example the messages of a PST file or the attachments of a PDF document.
+
+The plain texts (.txt, .log, .md) and the HTML documents are extracted whole, and so is the list of the files of a ZIP archive, whose files are extracted with the limits of their formats. A licensed application extracts the whole data of the documents.
+
 ### Searching Limitations
 
 Only the first 10 found documents can be retrieved from a search result. The [DocumentCount](https://reference.groupdocs.com/search/net/groupdocs.search.results/searchresult/documentcount/) property returns the total number of found documents, but the [GetFoundDocument](https://reference.groupdocs.com/search/net/groupdocs.search.results/searchresult/getfounddocument/) method throws [LicenseRestrictionException](https://reference.groupdocs.com/search/net/groupdocs.search.exceptions/licenserestrictionexception/) for a document number of 10 or greater. Therefore, in the evaluation mode, a loop over found documents must not exceed 10 iterations:

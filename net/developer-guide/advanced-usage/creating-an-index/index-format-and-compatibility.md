@@ -37,6 +37,8 @@ Version 26.12 opens the indexes of versions 26.10 and 26.11 without an update. A
 *   The other functions of the AI search do not affect the compatibility of an index. The ranked search, the semantic expansion of queries, the answers with citations, the translation of requests and the suggestion of synonyms write nothing to the index, and the sorting of documents into categories changes only the [attributes]({{< ref "search/net/developer-guide/advanced-usage/indexing/document-attributes.md" >}}) of the documents.
 *   Damaged AI data does not prevent an index from opening: the usual search works, and the documents can be encoded again.
 *   When an index is [merged](#merging-compatibility) into another index, the AI data of the target index is kept, and the documents of the merged index wait for the encoding in the target index.
+*   The documents of the file types that version 26.12 adds (WBK, WRI, MCW, OTP, ODG, OTG, FODT, FODS, FODP and FODG) have the file type Unknown when version 26.11 opens the index.
+*   The documents that version 26.11 has indexed keep their text and fields. The built-in extraction engines of version 26.12 give the documents of many formats a more complete text and more metadata fields, which a document gets when it is indexed again (see [Supported document formats]({{< ref "search/net/getting-started/supported-document-formats.md" >}})).
 
 ## Checking the version of an index
 
@@ -204,7 +206,7 @@ The [SaveTo](https://reference.groupdocs.com/search/net/groupdocs.search/index/s
 
 ## Search network
 
-All nodes of a search network must use the same version of GroupDocs.Search. Before starting the nodes of version 26.10, update the index of each shard with the [IndexUpdater](https://reference.groupdocs.com/search/net/groupdocs.search/indexupdater/) class or create the shards anew. Since version 26.11, two nodes check the version of each other when they connect: a node of version 26.11 does not connect to a node of an earlier version, and the log of the node names the reason.
+All nodes of a search network must use the same version of GroupDocs.Search. Before starting the nodes of version 26.10, update the index of each shard with the [IndexUpdater](https://reference.groupdocs.com/search/net/groupdocs.search/indexupdater/) class or create the shards anew. Since version 26.11, two nodes check the version of each other when they connect: a node does not connect to a node of another version, for example a node of version 26.12 to a node of version 26.11, and the log of the node names the reason.
 
 A shard accepts another content of the alphabet, the tokenization dictionary, the stop words or the character replacements from the [SetDictionary](https://reference.groupdocs.com/search/net/groupdocs.search.scaling/indexer/setdictionary/) method only while its index contains no documents. Otherwise, the shard keeps its own dictionary and writes the reason to its log, and since version 26.11, the SetDictionary method throws [SearchException](https://reference.groupdocs.com/search/net/groupdocs.search.exceptions/searchexception/); previously, it returned as if the dictionary was set. See the [Managing dictionaries in network]({{< ref "search/net/developer-guide/advanced-usage/scaling/managing-dictionaries-in-network.md" >}}) page for details.
 

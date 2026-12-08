@@ -4,7 +4,7 @@ url: search/net/indexing-password-protected-documents
 title: Indexing password protected documents
 weight: 16
 description: "This article explains how to index password protected documents using the password dictionary or the PasswordRequired event."
-keywords: indexing of password protected documents, document passwords, password dictionary, PasswordRequired
+keywords: indexing of password protected documents, document passwords, password dictionary, PasswordRequired, encrypted documents, encrypted ZIP archives
 productName: GroupDocs.Search for .NET
 hideChildren: False
 ---
@@ -63,6 +63,57 @@ index.Events.PasswordRequired += (sender, args) =>
     }
 };
  
+// Indexing documents from the specified folder
+index.Add(documentsFolder);
+```
+
+## Supported encryption
+
+Since version 26.12, the built-in extraction engines of the library decrypt the following documents with the password of the dictionary or of the PasswordRequired event:
+
+| Documents | Encryption |
+| --- | --- |
+| Word binary documents (DOC, DOT, WBK) | The XOR obfuscation of Word 6.0, 95 and later versions, the RC4 encryption of Word 97 and 2000 and the RC4 CryptoAPI encryption of Word 2002 and later versions |
+| Excel binary workbooks (XLS, XLT, XLA) | The XOR obfuscation, the RC4 encryption and the RC4 CryptoAPI encryption |
+| PowerPoint binary presentations (PPT, PPS, POT) | The RC4 CryptoAPI encryption |
+| Office Open XML documents (DOCX, XLSX, XLSB, PPTX and the other types of Word, Excel and PowerPoint) | The agile encryption of Office 2010 and later versions and the standard encryption of Office 2007, with AES |
+| OpenDocument documents | AES-256-CBC with PBKDF2 (LibreOffice 3.4 and later versions), Blowfish CFB (OpenOffice.org) and AES-256-GCM with Argon2id (LibreOffice 24.2 and later versions) |
+| PDF documents | The standard security handler: RC4 with keys of 40 to 128 bits, AES-128, AES-256 and AES-256-GCM |
+| ZIP archives | ZipCrypto and WinZip AES with keys of 128, 192 and 256 bits |
+
+The following documents need no password:
+
+*   An Excel workbook that is protected against changes: Excel encrypts it with its built-in default password, and the library opens it with this password, as Excel does.
+*   A PST or OST file of Outlook protected with a password: the password protects nothing in the file, so the file is indexed without it.
+
+A document protected by Information Rights Management (IRM) and a ZIP entry encrypted with the strong encryption of PKWARE cannot be decrypted: the error is reported by the [ErrorOccurred](https://reference.groupdocs.com/search/net/groupdocs.search.events/eventhub/erroroccurred/) event.
+
+## Passwords of the items of containers
+
+A protected item of a container, for example an encrypted document in a ZIP archive or attached to an e-mail, is opened with the password of the item: the password that the dictionary has for the path of the item, or that the PasswordRequired event gives for it. The path of an item is the path of the container followed by the path of the item in the container, and the event gives it in the DocumentFullPath property of its arguments. The encrypted entries of a ZIP archive are decrypted with the password of the archive, and an entry that this password does not open is decrypted with the password of the entry. An entry whose password is not given or is not correct is indexed with its name and its fields, and the error is reported by the ErrorOccurred event; the other entries of the archive are indexed.
+
+The following example provides one password for an archive and for all its items.
+
+**C#**
+
+```csharp
+string indexFolder = @"c:\MyIndex\";
+string documentsFolder = @"c:\MyDocuments\";
+string archivePath = Path.GetFullPath(@"c:\MyDocuments\Protected.zip");
+
+// Creating an index
+Index index = new Index(indexFolder);
+
+// Subscribing to the event
+index.Events.PasswordRequired += (sender, args) =>
+{
+    // The path of an item of the archive starts with the path of the archive
+    if (args.DocumentFullPath.StartsWith(archivePath, StringComparison.OrdinalIgnoreCase))
+    {
+        args.Password = "123456";
+    }
+};
+
 // Indexing documents from the specified folder
 index.Add(documentsFolder);
 ```

@@ -52,7 +52,7 @@ The operating system must also be supported by the framework version used by the
 
 *   Linux distributions supported by .NET Core 3.x or .NET 5 and later (Ubuntu, Debian, openSUSE, CentOS, RHEL and others)
 
-Some formats are not supported on Linux; see [Known issues]({{< ref "search/net/developer-guide/known-issues.md" >}}).
+The OneNote documents (.one) are not supported on Linux; see [Known issues]({{< ref "search/net/developer-guide/known-issues.md" >}}).
 
 ## Development Environments
 

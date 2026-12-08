@@ -12,6 +12,8 @@ The [GetSupportedFileTypes](https://reference.groupdocs.com/search/net/groupdocs
 
 The returned collection also contains the [FileType.Unknown](https://reference.groupdocs.com/search/net/groupdocs.search.results/filetype/unknown/) value, which has an empty extension. An example of obtaining a list of supported file types is presented below. The example uses LINQ methods, so it requires the *System.Linq* namespace.
 
+Since version 26.12, the collection also contains the file types [WBK](https://reference.groupdocs.com/search/net/groupdocs.search.results/filetype/wbk/), [WRI](https://reference.groupdocs.com/search/net/groupdocs.search.results/filetype/wri/), [MCW](https://reference.groupdocs.com/search/net/groupdocs.search.results/filetype/mcw/), [OTP](https://reference.groupdocs.com/search/net/groupdocs.search.results/filetype/otp/), [ODG](https://reference.groupdocs.com/search/net/groupdocs.search.results/filetype/odg/), [OTG](https://reference.groupdocs.com/search/net/groupdocs.search.results/filetype/otg/), [FODT](https://reference.groupdocs.com/search/net/groupdocs.search.results/filetype/fodt/), [FODS](https://reference.groupdocs.com/search/net/groupdocs.search.results/filetype/fods/), [FODP](https://reference.groupdocs.com/search/net/groupdocs.search.results/filetype/fodp/) and [FODG](https://reference.groupdocs.com/search/net/groupdocs.search.results/filetype/fodg/), which follow the file types of the earlier versions. A file without an extension is indexed in the format that its content tells and has the file type Unknown; see [Supported document formats]({{< ref "search/net/getting-started/supported-document-formats.md#files-without-an-extension" >}}).
+
 **C#**
 
 ```csharp

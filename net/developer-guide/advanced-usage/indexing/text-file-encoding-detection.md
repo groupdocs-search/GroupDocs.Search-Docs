@@ -4,18 +4,22 @@ url: search/net/text-file-encoding-detection
 title: Text file encoding detection
 weight: 25
 description: "This article explains how to detect or specify the encoding of text files during indexing."
-keywords: detect encoding of a text file, text file encoding, AutoDetectEncoding, Encodings, HTML encoding
+keywords: detect encoding of a text file, text file encoding, AutoDetectEncoding, Encodings, HTML encoding, CSV encoding, code pages
 productName: GroupDocs.Search for .NET
 hideChildren: False
 ---
-To automatically detect the encoding of a text file, use the [AutoDetectEncoding](https://reference.groupdocs.com/search/net/groupdocs.search.options/baseoptions/autodetectencoding/) property of the [IndexingOptions](https://reference.groupdocs.com/search/net/groupdocs.search.options/indexingoptions/) class, which is inherited from the [BaseOptions](https://reference.groupdocs.com/search/net/groupdocs.search.options/baseoptions/) class and is also available in the [UpdateOptions](https://reference.groupdocs.com/search/net/groupdocs.search.options/updateoptions/) class. Setting this property to true allows you to detect the following encodings:
+To automatically detect the encoding of a text file, use the [AutoDetectEncoding](https://reference.groupdocs.com/search/net/groupdocs.search.options/baseoptions/autodetectencoding/) property of the [IndexingOptions](https://reference.groupdocs.com/search/net/groupdocs.search.options/indexingoptions/) class, which is inherited from the [BaseOptions](https://reference.groupdocs.com/search/net/groupdocs.search.options/baseoptions/) class and is also available in the [UpdateOptions](https://reference.groupdocs.com/search/net/groupdocs.search.options/updateoptions/) class. Setting this property to true detects the encoding of the plain texts (.txt, .log, .md, .csv, .tsv) by their first 64 KB. Since version 26.12, the library detects the following encodings itself:
 
-*   UTF-32 LE;
-*   UTF-32 BE;
-*   UTF-16 LE;
-*   UTF-16 BE;
+*   the encodings of the byte order marks: UTF-8, UTF-16 LE and BE, UTF-32 LE and BE, GB18030;
+*   UTF-16 and UTF-32 without a byte order mark, also a text of Chinese, Japanese or Korean characters without ASCII characters;
 *   UTF-8;
-*   UTF-7.
+*   ISO-2022-JP, ISO-2022-KR and HZ;
+*   the multibyte encodings of Chinese, Japanese and Korean: Shift_JIS (932), EUC-JP (51932), GBK (936), GB18030 (54936), Big5 (950), EUC-KR (949) and Johab (1361);
+*   51 single-byte code pages, recognized by the letters of 43 languages: Windows-1250 to Windows-1258 and Windows-874; ISO-8859-1 to ISO-8859-9, ISO-8859-13 and ISO-8859-15; KOI8-R and KOI8-U; the DOS code pages 437, 737, 775, 850, 852, 855, 857, 858, 860, 861, 862, 863, 864, 865, 866 and 869; the Macintosh code pages Roman, Cyrillic, Ukrainian, Central European, Greek, Turkish, Romanian, Icelandic, Croatian, Arabic, Hebrew and Thai.
+
+A text of ASCII characters, and a text whose bytes do not tell its encoding clearly enough, gets the default encoding. The documents of the other formats are not opened for the detection: they get the default encoding as well. Before version 26.12, only the encodings UTF-32 LE, UTF-32 BE, UTF-16 LE, UTF-16 BE, UTF-8 and UTF-7 were detected, and the documents of all formats were opened for the detection.
+
+Since version 26.12, a CSV or TSV table without a byte order mark and without an encoding set by the options or by the event is read in the encoding that its bytes tell, also when AutoDetectEncoding is false; so is a text file without an extension (see [Supported document formats]({{< ref "search/net/getting-started/supported-document-formats.md#files-without-an-extension" >}})).
 
 By default, the encoding auto detection of text files is disabled. But in any case, the encoding of a text file can be set during indexing when the [FileIndexing](https://reference.groupdocs.com/search/net/groupdocs.search.events/eventhub/fileindexing/) event is raised. If the encoding of a text file has not been detected or specified in the event arguments, then the default encoding is used: the value of the [Encoding](https://reference.groupdocs.com/search/net/groupdocs.search.options/baseoptions/encoding/) property of the indexing options or, if it is null, UTF-8. Available encodings are presented in the [Encodings](https://reference.groupdocs.com/search/net/groupdocs.search.common/encodings/) class. When the encoding of a text file is detected and used for indexing, it is saved in the index to use in such methods of [Index](https://reference.groupdocs.com/search/net/groupdocs.search/index/) class like [Highlight](https://reference.groupdocs.com/search/net/groupdocs.search/index/highlight/) and [GetDocumentText](https://reference.groupdocs.com/search/net/groupdocs.search/index/getdocumenttext/).
 

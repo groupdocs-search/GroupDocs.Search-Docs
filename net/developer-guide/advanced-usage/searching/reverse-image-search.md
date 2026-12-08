@@ -21,6 +21,8 @@ To search for images in the index, you must enable at least one of the flags in 
 * EnabledForContainerItemImages is for indexing images that are elements of container documents, such as ZIP archives, OST/PST storages.
 For more information, see the [Indexing options]({{< ref "search/net/developer-guide/advanced-usage/indexing/indexing-options.md" >}}) page.
 
+Since version 26.12, an image embedded in a document is not indexed for the image search when its width or its height is less than [MinEmbeddedImageSize](https://reference.groupdocs.com/search/net/groupdocs.search.options/baseoptions/minembeddedimagesize/), 16 pixels by default; see [Indexing options]({{< ref "search/net/developer-guide/advanced-usage/indexing/indexing-options.md#minembeddedimagesize-property" >}}). Separate image files and the image files of containers are indexed whatever their size.
+
 Since version 26.11, the indexing reads an image file only when it is needed: when the recognition of the text of images ([OCR]({{< ref "search/net/developer-guide/advanced-usage/indexing/ocr-support.md" >}})) or the image search is enabled for separate images, or when the [ImagePreparing](https://reference.groupdocs.com/search/net/groupdocs.search.events/eventhub/imagepreparing/) event of the index or of its index repository has a handler. Before, every image file was read into memory whole for this event, also when nothing handled it.
 
 The following options are available during the search stage:

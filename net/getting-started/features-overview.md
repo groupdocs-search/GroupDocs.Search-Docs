@@ -29,7 +29,10 @@ GroupDocs.Search provides the following indexing features:
 *   Retrieve the text of indexed documents.
 *   Indexing reports and notifications of index operations through events.
 *   Ability of indexing from a file, stream or structure.
-*   Indexing password protected documents.
+*   Indexing password protected documents: Word, Excel and PowerPoint documents, OpenDocument documents, PDF documents and ZIP archives.
+*   Built-in extraction engines for Word documents from Word for DOS on, Excel workbooks from Excel 2.x on, PowerPoint presentations from PowerPoint 4.0 on, OpenDocument, PDF, RTF, e-mails and Outlook files, web archives, e-books, XML, CSV and ZIP archives, which also read damaged documents.
+*   Indexing of files without an extension in the format of their content.
+*   Detection of the encoding of text files and tables by their bytes.
 *   Indexing with stop words.
 *   Support for indexing additional fields.
 *   Support for blended characters.
@@ -43,6 +46,7 @@ GroupDocs.Search provides the following indexing features:
 *   Ability to separately extract data from documents and index them.
 *   Support for optical character recognition (OCR) on images through a connector to an OCR engine.
 *   Calculation and indexing of image hashes for reverse image search.
+*   Minimal size of the embedded images that are recognized by OCR and indexed for reverse image search, so that tracking pixels, spacers and bullets are skipped.
 *   The ability to create a distributed search network that automatically balances the load across nodes and authenticates them with a network key.
 
 ## Searching
