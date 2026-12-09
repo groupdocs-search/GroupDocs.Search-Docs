@@ -19,7 +19,7 @@ Unlike a neural terms model, a model of vectors is needed by every search, becau
 | Model | Class | What it needs |
 | --- | --- | --- |
 | A word vectors model | [WordVectorEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/wordvectorembedder/) | A model package of 55 MB. No neural network, no runtime and no service. |
-| A neural model of vectors | [NeuralTextEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/neuraltextembedder/) | A model package and ONNX Runtime, which is installed with GroupDocs.Search, for the encoding and for the searches. |
+| A neural model of vectors | [NeuralTextEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/neuraltextembedder/) | A model package and a runtime, such as the runtime of the GitHub examples for ONNX Runtime, for the encoding and for the searches. |
 | A model of your application or of a service | An implementation of the [ITextEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/itextembedder/) interface | The model or the service. |
 
 ## Word vectors model
@@ -90,7 +90,7 @@ string modelFolder = @"c:\Models\multilingual-e5-small";
 // Opening an index that stores the text of its documents
 Index index = new Index(indexFolder);
 
-// The runtime runs the network of the model
+// The runtime runs the network of the model; OnnxModelRuntime is the runtime of the examples for ONNX Runtime
 index.AI.Runtime = new OnnxModelRuntime();
 index.AI.AddModel(ModelPackage.Load(modelFolder));
 

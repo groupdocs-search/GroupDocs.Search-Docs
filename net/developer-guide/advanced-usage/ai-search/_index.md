@@ -19,9 +19,9 @@ The models that find documents by meaning run locally, on your computer: the tex
 | Function | What it gives | What it needs |
 | --- | --- | --- |
 | [Ranked search]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ranked-search.md" >}}) | The documents ordered by the relevance to a query in a natural language, with the best passages of their text. | Nothing: it works in any index. |
-| [Search by neural terms]({{< ref "search/net/developer-guide/advanced-usage/ai-search/search-by-neural-terms.md" >}}) | The ranked search finds the documents that are about the query, even if they have other forms of its words or other words. | A neural terms model and ONNX Runtime, for the encoding of the documents only. |
+| [Search by neural terms]({{< ref "search/net/developer-guide/advanced-usage/ai-search/search-by-neural-terms.md" >}}) | The ranked search finds the documents that are about the query, even if they have other forms of its words or other words. | A neural terms model and a runtime of neural networks, for the encoding of the documents only. |
 | [Search by passage vectors]({{< ref "search/net/developer-guide/advanced-usage/ai-search/search-by-passage-vectors.md" >}}) | The ranked search finds the documents by the meaning of the query, also when the query and the documents are in different languages. | A model of vectors: a small model that needs no runtime, a neural network or a service. |
-| [Reranking of passages]({{< ref "search/net/developer-guide/advanced-usage/ai-search/reranking-passages.md" >}}) | A model reads the query together with each of the best passages and orders them more exactly. | A reranker and ONNX Runtime. |
+| [Reranking of passages]({{< ref "search/net/developer-guide/advanced-usage/ai-search/reranking-passages.md" >}}) | A model reads the query together with each of the best passages and orders them more exactly. | A reranker and a runtime of neural networks. |
 | [Semantic expansion of queries]({{< ref "search/net/developer-guide/advanced-usage/ai-search/semantic-query-expansion.md" >}}) | The usual search finds the words that are close in meaning to the words of a query: forms, synonyms and translations. | A word vectors model. |
 | [Translating requests into queries]({{< ref "search/net/developer-guide/advanced-usage/ai-search/natural-language-queries.md" >}}) | A request of a user in plain words becomes a query in the query language of the index. | A language model. |
 | [Answers with citations]({{< ref "search/net/developer-guide/advanced-usage/ai-search/answers-with-citations.md" >}}) | An answer to a question by the documents of the index, in which every statement is confirmed by a quote that is found in a document. | A language model. |
@@ -34,7 +34,7 @@ The measured quality and speed of these functions are given in [Quality and perf
 
 ### Package
 
-All the functions of the AI search are a part of the GroupDocs.Search package: the tokenizers and the models themselves, the client of the services of language models, and the [OnnxModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxmodelruntime/) class, which runs the neural networks of the models by ONNX Runtime. NuGet installs ONNX Runtime for the processor with the package; a video card needs one more package, see [ONNX Runtime]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime" >}}). See [Installation]({{< ref "search/net/getting-started/installation.md#ai-search" >}}) for the dependencies of the package.
+All the functions of the AI search are a part of the GroupDocs.Search package: the tokenizers and the models themselves, and the client of the services of language models. The neural networks of the models are run by a runtime that the application gives through the [IModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai/imodelruntime/) interface; the GitHub examples have a ready runtime for ONNX Runtime, see [ONNX Runtime]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime" >}}). See [Installation]({{< ref "search/net/getting-started/installation.md#ai-search" >}}) for the packages.
 
 ### Models
 
@@ -48,7 +48,7 @@ The functions can be enabled step by step, as the application is ready to connec
 | --- | --- | --- |
 | 0 | Only GroupDocs.Search. | The order of the results of the usual search by relevance ([BM25]({{< ref "search/net/developer-guide/advanced-usage/searching/search-options.md#resultorder-property" >}})); the ranked search by the text channel with passages. |
 | 1 | A word vectors model, a file of 55 MB. No runtime is needed. | The ranked search by meaning and between languages; the semantic expansion of queries; the sorting of documents into categories without a language model. |
-| 2 | A neural terms model, which ONNX Runtime runs: it is installed with GroupDocs.Search. | The neural terms channel, which gives the best quality within one language. With the same runtime: a neural model of vectors instead of the word vectors model, and a reranker. |
+| 2 | A neural terms model and a runtime of neural networks: the runtime of the GitHub examples for ONNX Runtime with the package of ONNX Runtime. | The neural terms channel, which gives the best quality within one language. With the same runtime: a neural model of vectors instead of the word vectors model, and a reranker. |
 | 3 | A language model. | Translation of requests into queries, answers with citations, sorting of the documents that the index channels are not sure about, suggestion of synonyms. |
 
 Stage 3 does not need stages 1 and 2: the answers with citations work in any index that stores the text of its documents.

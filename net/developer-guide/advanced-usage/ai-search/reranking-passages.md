@@ -42,7 +42,7 @@ string modelFolder = @"c:\Models\mmarco-mMiniLMv2-L12-H384-v1";
 // Opening an index that stores the text of its documents
 Index index = new Index(indexFolder);
 
-// The runtime runs the network of the reranker
+// The runtime runs the network of the reranker; OnnxModelRuntime is the runtime of the examples for ONNX Runtime
 index.AI.Runtime = new OnnxModelRuntime();
 index.AI.AddModel(ModelPackage.Load(modelFolder));
 

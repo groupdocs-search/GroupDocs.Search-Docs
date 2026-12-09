@@ -22,7 +22,7 @@ The neural terms are the [NeuralTerms](https://reference.groupdocs.com/search/ne
 
 ## Encoding and searching
 
-You need a neural terms [model package]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md" >}}); its network is run by ONNX Runtime, which is installed with the GroupDocs.Search package. The index must [store the text]({{< ref "search/net/developer-guide/advanced-usage/indexing/storing-text-of-indexed-documents.md" >}}) of its documents.
+You need a neural terms [model package]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md" >}}); its network is run by a runtime, such as the runtime of the GitHub examples for ONNX Runtime, see [ONNX Runtime]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime" >}}). The index must [store the text]({{< ref "search/net/developer-guide/advanced-usage/indexing/storing-text-of-indexed-documents.md" >}}) of its documents.
 
 **C#**
 
@@ -39,7 +39,7 @@ Index index = new Index(indexFolder, settings);
 // Indexing documents from the specified folder
 index.Add(documentsFolder);
 
-// Once: the model encodes the stored text of the documents
+// Once: the model encodes the stored text of the documents; OnnxModelRuntime is the runtime of the examples
 index.AI.Runtime = new OnnxModelRuntime();
 index.AI.AddModel(ModelPackage.Load(modelFolder));
 index.AI.Encode();

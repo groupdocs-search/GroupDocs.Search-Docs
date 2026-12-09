@@ -37,7 +37,8 @@ Index index = new Index(indexFolder, settings);
 // Indexing documents from the specified folder
 index.Add(documentsFolder);
 
-// Setting the models: the neural terms model needs a runtime, the word vectors model does not
+// Setting the models: the neural terms model needs a runtime (OnnxModelRuntime of the examples for ONNX Runtime),
+// the word vectors model does not
 index.AI.Runtime = new OnnxModelRuntime();
 index.AI.AddModel(ModelPackage.Load(neuralTermsFolder));
 index.AI.Embedder = new WordVectorEmbedder(ModelPackage.Load(wordVectorsFolder));

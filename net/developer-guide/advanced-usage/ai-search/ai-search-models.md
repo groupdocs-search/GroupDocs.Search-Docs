@@ -141,25 +141,25 @@ A package is a plain folder. Copy it to the computers of your application as it 
 
 ## ONNX Runtime
 
-A neural network is run by a runtime: an object that implements the [IModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai/imodelruntime/) interface and is set by the [Runtime](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/runtime/) property of the index. The library has such a runtime, the [OnnxModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxmodelruntime/) class of the `GroupDocs.Search.AI.Onnx` namespace, which runs the networks by [ONNX Runtime](https://onnxruntime.ai/).
+A neural network is run by a runtime: an object that implements the [IModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai/imodelruntime/) interface and is set by the [Runtime](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/runtime/) property of the index. The library does not depend on an engine of neural networks: it divides the texts into tokens, forms the batches and processes the output of a network, and the runtime only computes.
 
-The GroupDocs.Search package depends on ONNX Runtime for the processor, so the networks are computed on the processor with no other package. To compute on a video card, add the package of ONNX Runtime for it:
+The GitHub examples have a ready runtime for [ONNX Runtime](https://onnxruntime.ai/): the `OnnxModelRuntime` class in one file, [OnnxModelRuntime.cs](https://github.com/groupdocs-search/GroupDocs.Search-for-.NET/blob/master/Examples/GroupDocs.Search.Examples.CSharp/AdvancedUsage/AISearch/OnnxModelRuntime.cs). Copy the file into your project, change its namespace if you like, and install the package of ONNX Runtime for the device that computes the networks:
 
-| Device | NuGet package | Value of [OnnxExecutionProvider](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxexecutionprovider/) |
+| Device | NuGet package | Value of `OnnxExecutionProvider` |
 | --- | --- | --- |
-| Processor | Microsoft.ML.OnnxRuntime, installed with GroupDocs.Search | [Cpu](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxexecutionprovider/), the default |
-| Video card of NVIDIA through CUDA | Microsoft.ML.OnnxRuntime.Gpu, with the libraries of CUDA and cuDNN | [Cuda](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxexecutionprovider/) |
-| Video card of any vendor through DirectML, on Windows | Microsoft.ML.OnnxRuntime.DirectML | [DirectML](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxexecutionprovider/) |
+| Processor | Microsoft.ML.OnnxRuntime | `Cpu`, the default |
+| Video card of NVIDIA through CUDA | Microsoft.ML.OnnxRuntime.Gpu, with the libraries of CUDA and cuDNN | `Cuda` |
+| Video card of any vendor through DirectML, on Windows | Microsoft.ML.OnnxRuntime.DirectML | `DirectML` |
 
 The version of ONNX Runtime must be 1.22.1 or later.
 
-The package of a video card has its own native library of ONNX Runtime, which computes on the processor too, with the same file name as the library of the processor. Exclude the library of the processor, so that the application gets the library of the video card whatever the settings of its build and publishing are. Use the same version for both packages of ONNX Runtime:
+The package of a video card has its own native library of ONNX Runtime, which computes on the processor too, with the same file name as the library of the processor. If another package of the application brings the library of the processor, exclude it, so that the application gets the library of the video card whatever the settings of its build and publishing are. Use the same version for both packages of ONNX Runtime:
 
 ```xml
 <ItemGroup>
   <PackageReference Include="GroupDocs.Search" Version="26.12.0" />
   <PackageReference Include="Microsoft.ML.OnnxRuntime.Gpu" Version="1.22.1" />
-  <!-- The native library of the processor that comes with GroupDocs.Search would replace the library of the video card -->
+  <!-- The native library of the processor, if another package brings it, would replace the library of the video card -->
   <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.22.1" ExcludeAssets="all" />
 </ItemGroup>
 ```
@@ -175,7 +175,7 @@ string modelFolder = @"c:\Models\opensearch-neural-sparse-encoding-multilingual-
 // Opening an index that stores the text of its documents
 Index index = new Index(indexFolder);
 
-// The runtime computes on the processor by default
+// The runtime of the file OnnxModelRuntime.cs of the examples computes on the processor by default
 OnnxModelRuntime runtime = new OnnxModelRuntime();
 runtime.ThreadCount = 4; // The number of the threads of a network; 0 means all the cores
 
@@ -188,19 +188,66 @@ index.AI.AddModel(ModelPackage.Load(modelFolder));
 index.AI.Encode();
 ```
 
-The properties of the [OnnxModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxmodelruntime/) class:
+The properties of the `OnnxModelRuntime` class:
 
 | Property | Description | Default |
 | --- | --- | --- |
-| [ExecutionProvider](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxmodelruntime/executionprovider/) | The device that a network is computed on. | Cpu |
-| [DeviceId](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxmodelruntime/deviceid/) | The number of the video card for CUDA and DirectML. | 0 |
-| [ThreadCount](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxmodelruntime/threadcount/) | The number of the threads that compute a network on the processor; 0 leaves the choice to ONNX Runtime, which uses all the cores. | 0 |
-| [BatchTokenCount](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxmodelruntime/batchtokencount/) | The greatest number of the tokens of the sequences that a network computes in one run; 0 means the choice by the device: a processor computes every sequence alone, a video card computes sequences together within 4096 tokens. | 0 |
-| [ConfigureSession](https://reference.groupdocs.com/search/net/groupdocs.search.ai.onnx/onnxmodelruntime/configuresession/) | A method that changes the session options of ONNX Runtime before a network is loaded: for example, it adds another execution provider. | null |
+| `ExecutionProvider` | The device that a network is computed on. | `Cpu` |
+| `DeviceId` | The number of the video card for CUDA and DirectML. | 0 |
+| `ThreadCount` | The number of the threads that compute a network on the processor; 0 leaves the choice to ONNX Runtime, which uses all the cores. | 0 |
+| `BatchTokenCount` | The greatest number of the tokens, with the padding, of a batch that a network computes at once; the library forms the batches by it. 0 means the choice by the device: a processor gets every sequence alone and without the padding, a video card gets sequences together within 4096 tokens. | 0 |
+| `ConfigureSession` | A method that changes the session options of ONNX Runtime before a network is loaded: for example, it adds another execution provider. | null |
 
 The properties are read when a network is opened, and a change does not affect the networks that are already open. One runtime object can serve several indexes and several models.
 
-If the native library of ONNX Runtime is not found or does not support the chosen device, the operation that first needs the network throws [InvalidOperationException](https://learn.microsoft.com/dotnet/api/system.invalidoperationexception), and its message tells what to add or exclude.
+If the native library of ONNX Runtime is not found or does not support the chosen device, the operation that first needs the network throws [InvalidOperationException](https://learn.microsoft.com/dotnet/api/system.invalidoperationexception), and its message tells which package to add or exclude.
+
+### A runtime of your own
+
+Another engine of neural networks or a remote service is connected by two small classes. [Open](https://reference.groupdocs.com/search/net/groupdocs.search.ai/imodelruntime/open/) receives a model package, whose [Network](https://reference.groupdocs.com/search/net/groupdocs.search.ai/modelpackage/network/) property describes the file of the network, the names of its inputs and of its output, and the number of the values that it returns for a sequence. A session tells the library how many tokens it computes at once and computes the batches that the library gives it:
+
+**C#**
+
+```csharp
+public class MyModelRuntime : IModelRuntime
+{
+    public IModelSession Open(ModelPackage package)
+    {
+        // Loading package.Network.FilePath in the engine
+        return new MyModelSession(package.Network);
+    }
+}
+
+public class MyModelSession : IModelSession
+{
+    private readonly ModelNetwork network;
+
+    public MyModelSession(ModelNetwork network)
+    {
+        this.network = network;
+    }
+
+    // 1 gives every sequence alone, as a processor needs; a video card or a service takes more tokens at once
+    public int MaxBatchTokenCount
+    {
+        get { return 1; }
+    }
+
+    public void Run(ModelBatch batch, float[] output)
+    {
+        // The input: batch.SequenceCount sequences of batch.SequenceLength tokens in batch.TokenIds, the mask in
+        // batch.Mask, and the segments of a pair of texts in batch.SegmentIds (null for one text).
+        // The output: network.OutputSize numbers for every sequence, one sequence after another.
+    }
+
+    public void Dispose()
+    {
+        // Releasing the network
+    }
+}
+```
+
+The library calls a session from one thread at a time and gives it batches that fit the limit of the session and the network; it checks the numbers that the session returns. The ready runtime for ONNX Runtime is a complete example of these classes.
 
 ### Which operations need the runtime
 
