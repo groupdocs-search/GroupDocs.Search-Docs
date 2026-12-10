@@ -7,7 +7,7 @@ description: "The create_index MCP tool creates an empty named document index, o
 keywords: create_index MCP tool, named search index per project, recreate document index
 productName: GroupDocs.Search MCP Server
 generated: true
-serverVersion: 26.10.1
+serverVersion: 26.12.1
 toc: True
 ---
 

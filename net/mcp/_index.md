@@ -21,7 +21,7 @@ Everything needed to **install and run** the GroupDocs.Search MCP server on the 
 |---|---|
 | Container images | `ghcr.io/groupdocs-search/search-net-mcp` · `groupdocs/search-net-mcp` |
 | One-command run | `docker run --rm -i -v $(pwd)/documents:/data ghcr.io/groupdocs-search/search-net-mcp:latest` |
-| Current version | **26.10.1** (tagged `:latest` and `:26.10.1`) |
+| Current version | **26.12.1** (tagged `:latest` and `:26.12.1`) |
 | Prerequisites | Docker. No .NET SDK — the runtime is inside the image |
 | Architectures | linux/amd64 + linux/arm64 (Apple Silicon native) |
 | State | indexes in `/data/.groupdocs-search-index`, or `GROUPDOCS_MCP_INDEX_PATH` |

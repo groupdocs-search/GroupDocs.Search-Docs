@@ -124,6 +124,6 @@ Register manually: Settings → Tools → AI Assistant → Model Context Protoco
 
 ## Pinning a version
 
-Replace `:latest` with `:26.10.1` in any entry above. Recommended for shared or committed configurations, so a new release cannot change behaviour under a running workflow.
+Replace `:latest` with `:26.12.1` in any entry above. Recommended for shared or committed configurations, so a new release cannot change behaviour under a running workflow.
 
 Ready-made config files for each client live in [`install/generated/`](https://github.com/groupdocs-search/GroupDocs.Search.Mcp/tree/master/install/generated) in the server repository.

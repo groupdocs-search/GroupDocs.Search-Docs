@@ -7,7 +7,7 @@ description: "The get_text_fragments MCP tool returns the passages of indexed do
 keywords: get_text_fragments MCP tool, quote passage from document AI, matching text fragments, grounded answers from documents
 productName: GroupDocs.Search MCP Server
 generated: true
-serverVersion: 26.10.1
+serverVersion: 26.12.1
 toc: True
 ---
 

@@ -17,7 +17,7 @@ The GroupDocs.Search MCP server runs **anywhere Docker runs**. There is no NuGet
 | .NET SDK | **not required** — the runtime is inside the image |
 | Native dependencies | bundled in the image |
 | Architectures | linux/amd64 + linux/arm64 (Apple Silicon native) |
-| Image | about 380 MiB to download (382 MiB amd64, 378 MiB arm64 for 26.10.1) |
+| Image | about 380 MiB to download (382 MiB amd64, 378 MiB arm64 for 26.12.1) |
 | Disk for indexes | grows with the extracted text of what you index; plan on a fraction of the documents' size, more for text-heavy corpora |
 | Network | pull from ghcr.io / docker.io at install only — none at runtime (metered licensing reports usage) |
 | Linux | the container user must be able to write the index folder — `--user "$(id -u):$(id -g)"` |

@@ -7,7 +7,7 @@ description: "The update_index MCP tool refreshes a document index after files c
 keywords: update_index MCP tool, refresh document index AI, re-index changed files, keep search index current
 productName: GroupDocs.Search MCP Server
 generated: true
-serverVersion: 26.10.1
+serverVersion: 26.12.1
 toc: True
 ---
 

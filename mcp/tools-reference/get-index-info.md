@@ -7,7 +7,7 @@ description: "The get_index_info MCP tool reports an index's document count, ind
 keywords: get_index_info MCP, list search indexes, index status MCP, supported formats search index
 productName: GroupDocs.Search MCP Server
 generated: true
-serverVersion: 26.10.1
+serverVersion: 26.12.1
 toc: True
 ---
 

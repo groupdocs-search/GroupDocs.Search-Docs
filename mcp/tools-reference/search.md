@@ -7,7 +7,7 @@ description: "The search MCP tool finds the documents in an index that match a q
 keywords: search MCP tool, full-text search AI agent, which documents mention, boolean phrase search MCP, date range search documents
 productName: GroupDocs.Search MCP Server
 generated: true
-serverVersion: 26.10.1
+serverVersion: 26.12.1
 toc: True
 ---
 

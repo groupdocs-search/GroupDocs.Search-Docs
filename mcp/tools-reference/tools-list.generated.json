@@ -1,5 +1,5 @@
 {
-  "serverVersion": "26.10.1",
+  "serverVersion": "26.12.1",
   "capturedFrom": "local build (docker-first product, no NuGet package)",
   "tools": [
     {

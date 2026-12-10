@@ -72,7 +72,7 @@ The first indexing of a large folder also takes time; later questions read the i
 
 ## Pinning a version
 
-`:latest` resolves to the newest release whenever the container starts. For shared or committed configurations, pin the tag — `ghcr.io/groupdocs-search/search-net-mcp:26.10.1`.
+`:latest` resolves to the newest release whenever the container starts. For shared or committed configurations, pin the tag — `ghcr.io/groupdocs-search/search-net-mcp:26.12.1`.
 
 ## Verifying an installation end-to-end
 

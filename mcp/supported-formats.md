@@ -9,7 +9,7 @@ productName: GroupDocs.Search MCP Server
 toc: True
 ---
 
-The server indexes **82 formats** — the list below is what [`get_index_info`]({{< ref "search/mcp/tools-reference/get-index-info.md" >}}) returns with `includeSupportedFormats: true` on server 26.10.1. The library's canonical matrix: [supported document formats]({{< ref "search/net/getting-started/supported-document-formats.md" >}}).
+The server indexes **82 formats** — the list below is what [`get_index_info`]({{< ref "search/mcp/tools-reference/get-index-info.md" >}}) returns with `includeSupportedFormats: true` on server 26.12.1. The library's canonical matrix: [supported document formats]({{< ref "search/net/getting-started/supported-document-formats.md" >}}).
 
 | Family | Formats | What is searchable |
 |---|---|---|

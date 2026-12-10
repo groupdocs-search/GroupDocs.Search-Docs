@@ -7,7 +7,7 @@ description: "The add_to_index MCP tool indexes a file or folder from the storag
 keywords: add_to_index MCP tool, index folder for AI agent, full-text index documents locally, index PDF Word email MCP
 productName: GroupDocs.Search MCP Server
 generated: true
-serverVersion: 26.10.1
+serverVersion: 26.12.1
 toc: True
 ---
 

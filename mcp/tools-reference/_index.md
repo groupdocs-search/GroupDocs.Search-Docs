@@ -7,11 +7,11 @@ description: "Complete reference of every tool the GroupDocs.Search MCP server e
 keywords: MCP tools document search, add_to_index MCP tool, search MCP tool, get_text_fragments, full-text search tools for AI agents
 productName: GroupDocs.Search MCP Server
 generated: true
-serverVersion: 26.10.1
+serverVersion: 26.12.1
 toc: True
 ---
 
-Complete reference of every tool the GroupDocs.Search MCP server exposes to AI agents, with parameters, example prompts, and results. Captured from a live `tools/list` call against server version **26.10.1** (raw capture: `tools-list.generated.json` in this section's source).
+Complete reference of every tool the GroupDocs.Search MCP server exposes to AI agents, with parameters, example prompts, and results. Captured from a live `tools/list` call against server version **26.12.1** (raw capture: `tools-list.generated.json` in this section's source).
 
 | Tool | What it does |
 |---|---|

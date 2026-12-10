@@ -75,7 +75,7 @@ Indexes built by GroupDocs.Search 22.7–26.8 are converted to the 26.10 format 
 ```yaml
 services:
   groupdocs-search:
-    image: ghcr.io/groupdocs-search/search-net-mcp:26.10.1
+    image: ghcr.io/groupdocs-search/search-net-mcp:26.12.1
     stdin_open: true
     volumes:
       - ./documents:/data

@@ -78,14 +78,14 @@ Set both variables in your OS environment (a stdio server inherits its client's 
 
 ## Confirming which mode is active
 
-Ask your agent *"is the search server licensed?"*. The [`get_license_status`]({{< ref "search/mcp/tools-reference/get-license-status.md" >}}) tool answers without touching an index — captured from server 26.10.1, unlicensed:
+Ask your agent *"is the search server licensed?"*. The [`get_license_status`]({{< ref "search/mcp/tools-reference/get-license-status.md" >}}) tool answers without touching an index — captured from server 26.12.1, unlicensed:
 
 ```json
 {
   "mode": "evaluation",
   "licensed": false,
-  "server": { "name": "GroupDocs.Search.Mcp", "version": "26.10.1" },
-  "engine": { "name": "GroupDocs.Search", "version": "26.10" },
+  "server": { "name": "GroupDocs.Search.Mcp", "version": "26.12.1" },
+  "engine": { "name": "GroupDocs.Search", "version": "26.11" },
   "note": "No license configured — output may carry evaluation limitations. ..."
 }
 ```

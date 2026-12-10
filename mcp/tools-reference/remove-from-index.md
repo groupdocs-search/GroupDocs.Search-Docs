@@ -7,7 +7,7 @@ description: "The remove_from_index MCP tool removes a file or folder that was a
 keywords: remove_from_index MCP tool, remove folder from search index, delete documents from index AI
 productName: GroupDocs.Search MCP Server
 generated: true
-serverVersion: 26.10.1
+serverVersion: 26.12.1
 toc: True
 ---
 

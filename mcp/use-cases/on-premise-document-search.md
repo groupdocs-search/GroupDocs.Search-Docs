@@ -58,11 +58,11 @@ docker run --rm -i \
   -v /srv/licenses:/license:ro \
   -e GROUPDOCS_MCP_INDEX_PATH=/index \
   -e GROUPDOCS_LICENSE_PATH=/license/GroupDocs.Search.lic \
-  ghcr.io/groupdocs-search/search-net-mcp:26.10.1
+  ghcr.io/groupdocs-search/search-net-mcp:26.12.1
 ```
 
 * **Documents read-only**, the index on its own volume — the container can write nowhere else.
-* **Pin the tag** (`:26.10.1`, not `:latest`) so a release cannot change behaviour under a running workflow.
+* **Pin the tag** (`:26.12.1`, not `:latest`) so a release cannot change behaviour under a running workflow.
 * **Mount deliberately:** the container sees the folders you give it and nothing else — a tighter boundary than a process running as your user.
 * On Linux, run with `--user` matching the owner of the index volume.
 
