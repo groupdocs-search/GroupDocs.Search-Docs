@@ -65,7 +65,7 @@ The API of the library is the same in all runtime packages. A runtime package ca
 
 #### AI search
 
-Since version 26.12, the GroupDocs.Search package contains all the functions of the [AI search]({{< ref "search/net/developer-guide/advanced-usage/ai-search/_index.md" >}}): the tokenizers and the models themselves, and the client of the services of language models. The library does not depend on an engine of neural networks: the neural networks of the models are run by a runtime that the application gives through the [IModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai/imodelruntime/) interface. The [GitHub examples](https://github.com/groupdocs-search/GroupDocs.Search-for-.NET) have a ready runtime for ONNX Runtime, the `OnnxModelRuntime` class in one file, [OnnxModelRuntime.cs](https://github.com/groupdocs-search/GroupDocs.Search-for-.NET/blob/master/Examples/GroupDocs.Search.Examples.CSharp/AdvancedUsage/AISearch/OnnxModelRuntime.cs). To use it, add the file to your project and install the package of ONNX Runtime, version 1.22.1 or later, for the device that computes the networks:
+Since version 26.12, the GroupDocs.Search package contains all the functions of the [AI search]({{< ref "search/net/developer-guide/advanced-usage/ai-search/_index.md" >}}): the tokenizers, the code that reads and applies the models, and the client of the services of language models. The library does not depend on an engine of neural networks: the neural networks of the models are run by a runtime that the application gives through the [IModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai/imodelruntime/) interface. The [GitHub examples](https://github.com/groupdocs-search/GroupDocs.Search-for-.NET) have a ready runtime for ONNX Runtime, the `OnnxModelRuntime` class in one file, [OnnxModelRuntime.cs](https://github.com/groupdocs-search/GroupDocs.Search-for-.NET/blob/master/Examples/GroupDocs.Search.Examples.CSharp/AdvancedUsage/AISearch/OnnxModelRuntime.cs). To use it, add the file to your project and install the package of ONNX Runtime, version 1.22.1 or later, for the device that computes the networks:
 
 | Package | Device |
 | --- | --- |
@@ -77,7 +77,7 @@ A video card may need one more setting of the project; see [Models for AI search
 
 The language models need no package: the services with the chat completions API, such as OpenAI, Azure OpenAI, Ollama and LM Studio, are connected by the GroupDocs.Search package itself; see [Language models]({{< ref "search/net/developer-guide/advanced-usage/ai-search/language-models.md" >}}).
 
-The models of the search by meaning are not NuGet packages: they are folders of files that are prepared separately, see [Preparing model packages]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#preparing-model-packages" >}}).
+The models of the search by meaning are not NuGet packages and are not delivered with GroupDocs.Search: they are folders of files that the Python scripts of the GitHub examples prepare from the files of the authors of the models, see [Preparing model packages]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#preparing-model-packages" >}}).
 
 #### Upgrading from GroupDocs.Search.NETFramework
 

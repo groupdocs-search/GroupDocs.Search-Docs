@@ -46,15 +46,34 @@ In case you download the ZIP file, extract the folders on your local disk. The e
 
 ![](/search/net/images/how-to-run-examples.jpg)
 
-In extracted files and folders, you can find the following solution file:
+In the `Examples` folder, you can find the solution files of the examples for different target frameworks:
 
-*   CSharp solution file
+*   `GroupDocs.Search.Examples.CSharp.NET.sln` for .NET 6;
+*   `GroupDocs.Search.Examples.CSharp.Core.sln` for .NET Core 3.1;
+*   `GroupDocs.Search.Examples.CSharp.Framework.sln` for .NET Framework 4.6.2.
 
-Open the solution in a version of Visual Studio that supports the target framework of the examples project (see [System requirements]({{< ref "search/net/getting-started/system-requirements.md" >}})). The **Data** folder contains all the sample document files used in the examples.
+Open the solution in a version of Visual Studio that supports the target framework of the examples project (see [System requirements]({{< ref "search/net/getting-started/system-requirements.md" >}})). The **Resources** folder contains all the sample document files used in the examples.
 
-To run the examples, open the solution file in Visual Studio and build the project. To add missing references for **GroupDocs.Search** see [Installation]({{< ref "search/net/getting-started/installation.md" >}}). All the functions are called from **Program.cs**. Un-comment the function you want to run and comment the rest.
+To run the examples, open the solution file in Visual Studio and build the project. To add missing references for **GroupDocs.Search** see [Installation]({{< ref "search/net/getting-started/installation.md" >}}). All the functions are called from **RunExamples.cs**. Un-comment the function you want to run and comment the rest.
 
 ![](/search/net/images/how-to-run-examples_1.jpg)
+
+## AI search examples
+
+The examples of the [AI search]({{< ref "search/net/developer-guide/advanced-usage/ai-search/_index.md" >}}) are in the `AdvancedUsage/AISearch` folder of the examples.
+
+The examples of the search by meaning load the model packages from the `Models/packages` folder of the repository. The packages are prepared by the Python scripts of the `Models` folder, which need Python 3.10 or later; see [Preparing model packages]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#preparing-model-packages" >}}). In the `Models` folder:
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python prepare_models.py
+```
+
+An example whose package is not prepared is skipped and tells which command prepares the package. The examples that run neural networks use the `OnnxModelRuntime` class of the `OnnxModelRuntime.cs` file with the package of ONNX Runtime that the projects of the examples reference.
+
+The examples of the functions of a language model connect a service with the chat completions API. The address of the service, the name of the model and the key of the API are the `LanguageModelAddress`, `LanguageModelName` and `LanguageModelApiKey` constants of the `Utils.cs` file; by default, the address is the one of a local Ollama server. See [Language models]({{< ref "search/net/developer-guide/advanced-usage/ai-search/language-models.md" >}}).
 
 ## Contribute
 

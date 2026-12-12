@@ -3,14 +3,14 @@ id: ai-search-models
 url: search/net/ai-search-models
 title: Models for AI search
 weight: 2
-description: "This article describes the models that GroupDocs.Search for .NET uses for the search by meaning: the roles of the models, the tested models, model packages and their preparation, and ONNX Runtime, which runs neural networks."
-keywords: model package, neural sparse model, embedding model, reranker, ONNX Runtime, OnnxModelRuntime, multilingual-e5-small, static embeddings, CUDA, DirectML
+description: "This article describes the models that GroupDocs.Search for .NET uses for the search by meaning: the roles of the models, the tested models, model packages and their preparation by the scripts of the GitHub examples, and ONNX Runtime, which runs neural networks."
+keywords: model package, prepare models, Hugging Face, Python scripts, neural sparse model, embedding model, reranker, ONNX Runtime, OnnxModelRuntime, multilingual-e5-small, static embeddings, CUDA, DirectML
 productName: GroupDocs.Search for .NET
 hideChildren: False
 ---
 The search by meaning uses models: files with the knowledge that a neural network has learned from a large collection of texts. GroupDocs.Search runs the models locally, in the process of your application. This article describes which models the library uses, how a model is given to the library and what runs it.
 
-The models are works of their authors, published under open licenses. They are not a part of GroupDocs.Search and are delivered separately from it.
+The models are works of their authors, published under open licenses. They are not a part of GroupDocs.Search and are not delivered with it: the application gets them as model packages, which the scripts of the GitHub examples make from the files of the authors, see [Preparing model packages](#preparing-model-packages).
 
 ## Roles of models
 
@@ -36,10 +36,7 @@ A model of vectors or a reranker can also be any object of the application that 
 
 All four models are multilingual. The license of a model is the license of its authors: read it before you distribute the model with your application.
 
-Other models can be prepared as well, if the library has their tokenizer:
-
-*   A model of the PassageVectors or the Reranker role needs a tokenizer of the WordPiece type (the models of the BERT family) or of the Unigram type of SentencePiece (XLM-RoBERTa and the models built on its vocabulary, such as multilingual-e5, mMiniLM and bge-m3), and a network in the ONNX format.
-*   A model of the WordVectors role is a static embedding model with a WordPiece vocabulary.
+Other models of the same kinds can be prepared as well, if the library has their tokenizer, see [Other models](#other-models).
 
 ### Neural terms model with 8-bit weights
 
@@ -76,6 +73,7 @@ A package of the tested models has the following files:
 | `model.onnx` | The neural network in the ONNX format. A word vectors model has no network. |
 | `query_weights.txt` | The weights of the tokens of a query, for a neural terms model. |
 | `vectors.bin` | The vectors of the words, for a word vectors model. |
+| `selftest.json` | Sample texts with the vectors or the scores that the source model gives for them, for a model of the PassageVectors or the Reranker role. The library with a runtime of neural networks gives the same values for these texts, so they check a runtime of your own or a run on a video card. |
 | `NOTICE.txt` | The origin of the model, its license and the changes made to its files. |
 
 The description of a model looks as follows; the settings of the tokenizer and the list of the files are shortened.
@@ -110,34 +108,87 @@ The identifier and the version of the package identify the model for an index: a
 
 ## Preparing model packages
 
-A model package is made from the files that the authors of the model publish on Hugging Face. The Python scripts that make the packages of the tested models are published in the `Models` folder of the [GroupDocs.Search for .NET examples](https://github.com/groupdocs-search/GroupDocs.Search-for-.NET) repository. A script downloads nothing by itself except the files of the model, does not train the model and does not change the weights of its network. It writes the tokenizer in the form that the library reads, completes the network so that it returns one row of numbers for a text, compares the result with the source model on sample texts, and writes the folder of the package with a report.
+A model package is made from the files that the authors of the model publish on Hugging Face. The Python scripts that make the packages of the tested models are in the [Models](https://github.com/groupdocs-search/GroupDocs.Search-for-.NET/tree/master/Models) folder of the [GroupDocs.Search for .NET examples](https://github.com/groupdocs-search/GroupDocs.Search-for-.NET) repository. The scripts download the files of the revisions of the models that the library is tested with, convert them to the form that the library reads, and check the result against the source model: the tokens of the library against the tokenizer of the model, the network of the package against the source network, and the checksums of the files. The scripts do not train the models and do not change the weights of their networks, except the 8-bit weights of the neural terms model.
 
-The scripts need Python 3.10 or later. Run them in a folder of their own: the downloaded models are saved to its `hf` subfolder, and the packages are written to its `packages` subfolder.
+Python is needed only to prepare the packages: the application that uses them does not need it, and the packages can be prepared on another computer.
 
-```
-pip install -U huggingface_hub numpy onnx onnxruntime safetensors tokenizers
-```
+### Requirements
 
-The neural terms model with 8-bit weights and the word vectors model:
+*   Python 3.10 or later, on Windows, Linux or macOS.
+*   Access to huggingface.co: about 2.1 GB of downloads for the four models. A proxy server is set by the `HTTPS_PROXY` environment variable, and a mirror of Hugging Face by `HF_ENDPOINT`.
+*   About 4.2 GB of free disk space: the downloaded files, the converted networks of the neural terms model and the packages. Only the packages are needed afterwards.
+*   About 3.5 GB of free memory for the neural terms model and 2.5 GB for the other models.
 
-```
-python download_models.py
-python export_sparse_onnx.py --int8
-python build_model_package.py --variant int8
-python build_word_vectors_package.py
-```
+### Preparing the packages by one command
 
-The neural model of vectors and the reranker:
+In the `Models` folder of a copy of the repository, create a virtual environment of Python, install the packages of the scripts and run the `prepare_models.py` script:
 
 ```
-python download_dense_models.py
-python build_dense_package.py --model hf/multilingual-e5-small --pooling mean --max-tokens 512 --license MIT --query-prefix "query: " --document-prefix "passage: " --source https://huggingface.co/intfloat/multilingual-e5-small
-python build_dense_package.py --model hf/mmarco-mMiniLMv2-L12-H384-v1 --max-tokens 512 --license Apache-2.0 --source https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python prepare_models.py
 ```
 
-Prepare only the models of the [stages]({{< ref "search/net/developer-guide/advanced-usage/ai-search/_index.md#stages" >}}) that you use: the word vectors model alone is enough for the search by meaning. The header of each script describes its options, including the options for another model of the same kind.
+On Linux and macOS, the environment is activated by `source .venv/bin/activate`. After the download, the preparation takes one or two minutes on a processor with two cores. The packages are written to the `Models/packages` folder, a folder per package:
 
-A package is a plain folder. Copy it to the computers of your application as it is, with the `NOTICE.txt` file and the license of the model.
+| Key | Package | Role | Size |
+| --- | --- | --- | --- |
+| `word-vectors` | `static-similarity-mrl-multilingual-v1` | WordVectors | 55 MB |
+| `neural-terms` | `opensearch-neural-sparse-encoding-multilingual-v1-int8` | NeuralTerms | 177 MB |
+| `passage-vectors` | `multilingual-e5-small` | PassageVectors | 476 MB |
+| `reranker` | `mmarco-mMiniLMv2-L12-H384-v1` | Reranker | 477 MB |
+
+Prepare only the models of the [stages]({{< ref "search/net/developer-guide/advanced-usage/ai-search/_index.md#stages" >}}) that you use: the word vectors model alone is enough for the search by meaning. The `--models` option names the models by their keys:
+
+```
+python prepare_models.py --models word-vectors,neural-terms
+```
+
+The other options of the script:
+
+| Option | Description |
+| --- | --- |
+| `--neural-terms-precision` | The network of the neural terms package: `int8`, the 8-bit weights (the default); `fp32`, the full network, a package of 673 MB whose folder has no `-int8` suffix; `both`, the two packages. |
+| `--skip-download` | Takes the source files that the `hf` folder has, for example the files copied from a computer with access to the internet. |
+| `--force` | Prepares again the models whose packages exist already. |
+
+A download that is interrupted continues from where it stopped when the script is run again. The examples of the repository load the packages from the `Models/packages` folder, see [How to run examples]({{< ref "search/net/getting-started/how-to-run-examples.md#ai-search-examples" >}}).
+
+### Scripts
+
+The `prepare_models.py` script runs the other scripts of the folder. Each of them can be run by itself, for example to repeat a step with other options; the header of a script and its `--help` option describe the options.
+
+| Script | What it does |
+| --- | --- |
+| `download_models.py` | Downloads the source files of the models to the `hf` folder. |
+| `export_sparse_onnx.py` | Converts the neural terms model to the ONNX format, without PyTorch; with `--int8`, also to 8-bit weights. The converted networks are written to the `onnx` folder. |
+| `build_model_package.py` | Builds the package of a neural terms model. |
+| `build_word_vectors_package.py` | Builds the package of a word vectors model. |
+| `build_dense_package.py` | Builds the package of a model of the PassageVectors or the Reranker role from its network in the ONNX format. |
+
+Every build writes its report next to its package: `packages/<package>.build_report.txt`. Two builds from the same files give the same packages, except two things that depend on the version of ONNX Runtime that the scripts use: the values of `selftest.json` differ in the last digits, and the 8-bit network of the neural terms model, whose quantization is fitted to the results of sample texts, differs slightly, as the [8-bit variant](#neural-terms-model-with-8-bit-weights) does on different computers.
+
+### Other models
+
+Other models of the same kinds are prepared by the same scripts, if the library has their tokenizer:
+
+*   A model of the PassageVectors or the Reranker role needs a tokenizer of the WordPiece type (the models of the BERT family) or of the Unigram type of SentencePiece (XLM-RoBERTa and the models built on its vocabulary, such as multilingual-e5, mMiniLM and bge-m3), and a network in the ONNX format. Its package is built by `build_dense_package.py`.
+*   A model of the WordVectors role is a static embedding model with a WordPiece vocabulary. Its package is built by `build_word_vectors_package.py`.
+*   A model of the NeuralTerms role is a BERT model with a masked language model head and the weights of the tokens of a query in the `idf.json` file. It is converted by `export_sparse_onnx.py`, and its package is built by `build_model_package.py`.
+
+The files of another model are downloaded by the command line tool of Hugging Face, which is installed with the packages of the scripts. For example, a model of vectors whose publisher gives its network in the ONNX format:
+
+```
+hf download intfloat/multilingual-e5-base --include "*.json" --include "onnx/model.onnx" --local-dir hf/multilingual-e5-base
+python build_dense_package.py --model hf/multilingual-e5-base --pooling mean --license MIT --query-prefix "query: " --document-prefix "passage: " --source https://huggingface.co/intfloat/multilingual-e5-base
+```
+
+The header of `build_dense_package.py` describes how its options follow from the description of a model: the pooling of the states of the tokens, the prefixes of the texts and the greatest number of the tokens. The script stops with a message if the tokenizer or the network of the model is not supported. The identifier and the version of a package identify the model for an index, so give a package of another model or of another revision of a model an identifier or a version of its own: the `--id` and `--version` options of the build scripts.
+
+### Distributing the packages
+
+A package is a plain folder. Copy it to the computers of your application as it is, with the `NOTICE.txt` file, and load it by the [Load](https://reference.groupdocs.com/search/net/groupdocs.search.ai/modelpackage/load/) method with the path of the folder. The license of a model is the license of its authors: follow it if you distribute the package with your application.
 
 ## ONNX Runtime
 

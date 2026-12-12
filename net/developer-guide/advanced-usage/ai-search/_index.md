@@ -34,11 +34,11 @@ The measured quality and speed of these functions are given in [Quality and perf
 
 ### Package
 
-All the functions of the AI search are a part of the GroupDocs.Search package: the tokenizers and the models themselves, and the client of the services of language models. The neural networks of the models are run by a runtime that the application gives through the [IModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai/imodelruntime/) interface; the GitHub examples have a ready runtime for ONNX Runtime, see [ONNX Runtime]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime" >}}). See [Installation]({{< ref "search/net/getting-started/installation.md#ai-search" >}}) for the packages.
+All the functions of the AI search are a part of the GroupDocs.Search package: the tokenizers, the code that reads and applies the models, and the client of the services of language models. The neural networks of the models are run by a runtime that the application gives through the [IModelRuntime](https://reference.groupdocs.com/search/net/groupdocs.search.ai/imodelruntime/) interface; the GitHub examples have a ready runtime for ONNX Runtime, see [ONNX Runtime]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#onnx-runtime" >}}). See [Installation]({{< ref "search/net/getting-started/installation.md#ai-search" >}}) for the packages.
 
 ### Models
 
-The models that find documents by meaning are files that the application gives to the library as model packages, see [Models for AI search]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md" >}}). A language model is a component of the application: a local model, a service of your company or a cloud service, see [Language models]({{< ref "search/net/developer-guide/advanced-usage/ai-search/language-models.md" >}}).
+The models that find documents by meaning are files that the application gives to the library as model packages, see [Models for AI search]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md" >}}). They are not delivered with GroupDocs.Search: the packages of the tested models are prepared by one command of the Python scripts of the GitHub examples, see [Preparing model packages]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ai-search-models.md#preparing-model-packages" >}}). A language model is a component of the application: a local model, a service of your company or a cloud service, see [Language models]({{< ref "search/net/developer-guide/advanced-usage/ai-search/language-models.md" >}}).
 
 ### Stages
 
