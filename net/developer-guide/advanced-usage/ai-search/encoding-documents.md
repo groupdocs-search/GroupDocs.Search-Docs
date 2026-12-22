@@ -152,7 +152,7 @@ An index can be encoded by one model first and by the other later. When a model 
 The data of all the documents of an index has to be made in the same way: the neural terms of two models, or the vectors of two models, cannot be compared. Therefore, an index remembers the models that have encoded its documents and accepts only them afterwards:
 
 *   the neural terms model, by its identifier, version, vocabulary and settings;
-*   the model of vectors, by the [ModelId](https://reference.groupdocs.com/search/net/groupdocs.search.ai/itextembedder/modelid/) and [Dimension](https://reference.groupdocs.com/search/net/groupdocs.search.ai/itextembedder/dimension/) properties.
+*   the model of vectors, by the [ModelId](https://reference.groupdocs.com/search/net/groupdocs.ai/itextembedder/modelid/) and [Dimension](https://reference.groupdocs.com/search/net/groupdocs.ai/itextembedder/dimension/) properties.
 
 The [Encode](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/encode/) method throws [InvalidOperationException](https://learn.microsoft.com/dotnet/api/system.invalidoperationexception) if a model differs from the model of the index. A search passes over the passage vectors channel if the model of vectors that is set is not the model of the index.
 

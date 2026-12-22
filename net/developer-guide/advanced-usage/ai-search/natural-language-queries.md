@@ -26,7 +26,9 @@ A request is routed to one of three searches, the values of the [QueryRoute](htt
 | [Regex](https://reference.groupdocs.com/search/net/groupdocs.search.ai/queryroute/) | The request describes the form of a word, such as a code or a number of a document. | A [regular expression]({{< ref "search/net/developer-guide/advanced-usage/searching/regular-expression-search.md" >}}) query for the [Index.Search](https://reference.groupdocs.com/search/net/groupdocs.search/index/search/) method. |
 | [Ranked](https://reference.groupdocs.com/search/net/groupdocs.search.ai/queryroute/) | The request is a question or a subject in free words. | The text for the [ranked search]({{< ref "search/net/developer-guide/advanced-usage/ai-search/ranked-search.md" >}}); the exact conditions of the request, if it has any, become its filter. |
 
-The extensions of the files and the [attributes]({{< ref "search/net/developer-guide/advanced-usage/indexing/document-attributes.md" >}}) that a request names become a filter of the documents.
+The extensions of the files and the [attributes]({{< ref "search/net/developer-guide/advanced-usage/indexing/document-attributes.md" >}}) that a request names become a filter of the documents. A request that names only them, such as "legal pdf files", is routed to the ranked search with its text: the index has no query of all the documents, so the documents of the filter are found and ordered by the ranked search. In an index whose documents are not [encoded]({{< ref "search/net/developer-guide/advanced-usage/ai-search/encoding-documents.md" >}}), the ranked search finds only the documents of the filter that have words of the request.
+
+The model gets the names of the attributes as they are. A model may take an attribute with a colon, such as `department:legal`, for a field and a word: the library recognizes such a condition and makes it a filter by the attribute. Names without a colon, such as `legal`, are still understood by models more reliably.
 
 The model does not add synonyms or forms of the words to a query: they are found by the search engine, by the options of the search of your application.
 
@@ -92,9 +94,10 @@ The [QueryText](https://reference.groupdocs.com/search/net/groupdocs.search.ai/q
 A request of a user is never lost. If the language model has not given a query that can be searched in the attempts that it has, or if the operation is cancelled:
 
 *   the [Succeeded](https://reference.groupdocs.com/search/net/groupdocs.search.ai/querytranslation/succeeded/) property is false, and the [FailureMessage](https://reference.groupdocs.com/search/net/groupdocs.search.ai/querytranslation/failuremessage/) property tells the reason;
-*   the [Route](https://reference.groupdocs.com/search/net/groupdocs.search.ai/querytranslation/route/) property is [Ranked](https://reference.groupdocs.com/search/net/groupdocs.search.ai/queryroute/), and the [RankedText](https://reference.groupdocs.com/search/net/groupdocs.search.ai/querytranslation/rankedtext/) property is the request itself.
+*   the [Route](https://reference.groupdocs.com/search/net/groupdocs.search.ai/querytranslation/route/) property is [Ranked](https://reference.groupdocs.com/search/net/groupdocs.search.ai/queryroute/), and the [RankedText](https://reference.groupdocs.com/search/net/groupdocs.search.ai/querytranslation/rankedtext/) property is the request itself;
+*   the [DocumentFilter](https://reference.groupdocs.com/search/net/groupdocs.search.ai/querytranslation/documentfilter/) property keeps the extensions of the files and the attributes of the index that the model has named, if any.
 
-So the code of the example above works in this case too: the request goes to the ranked search as it is.
+So the code of the example above works in this case too: the request goes to the ranked search as it is, limited to the kinds of the files and the attributes that the model has named, if any.
 
 ## Options of the translation
 

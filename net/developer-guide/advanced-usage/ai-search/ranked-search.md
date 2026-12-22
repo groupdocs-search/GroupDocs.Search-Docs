@@ -114,9 +114,12 @@ string indexFolder = @"c:\MyIndex\";
 // Opening an index
 Index index = new Index(indexFolder);
 
-// The exact conditions: the word "lease" and a date of 2020 in the text of a document
+// The exact conditions: the word "lease" and a date of 2020 in the text of a document; without the field, the
+// range would also find the dates of the properties of the files, such as the date of creation
 SearchQuery word = SearchQuery.CreateWordQuery("lease");
-SearchQuery dates = SearchQuery.CreateDateRangeQuery(new DateTime(2020, 1, 1), new DateTime(2020, 12, 31));
+SearchQuery dates = SearchQuery.CreateFieldQuery(
+    CommonFieldNames.Content,
+    SearchQuery.CreateDateRangeQuery(new DateTime(2020, 1, 1), new DateTime(2020, 12, 31)));
 
 RankedSearchOptions options = new RankedSearchOptions();
 options.Filter = SearchQuery.CreateAndQuery(word, dates);

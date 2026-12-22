@@ -20,7 +20,7 @@ Unlike a neural terms model, a model of vectors is needed by every search, becau
 | --- | --- | --- |
 | A word vectors model | [WordVectorEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/wordvectorembedder/) | A model package of 55 MB. No neural network, no runtime and no service. |
 | A neural model of vectors | [NeuralTextEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/neuraltextembedder/) | A model package and a runtime, such as the runtime of the GitHub examples for ONNX Runtime, for the encoding and for the searches. |
-| A model of your application or of a service | An implementation of the [ITextEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/itextembedder/) interface | The model or the service. |
+| A model of your application or of a service | An implementation of the [ITextEmbedder](https://reference.groupdocs.com/search/net/groupdocs.ai/itextembedder/) interface | The model or the service. |
 
 ## Word vectors model
 
@@ -130,13 +130,13 @@ Notes on the neural models of vectors:
 
 ## Model of your application or of a service
 
-Any model of vectors can be connected by an implementation of the [ITextEmbedder](https://reference.groupdocs.com/search/net/groupdocs.search.ai/itextembedder/) interface. The interface has three members:
+Any model of vectors can be connected by an implementation of the [ITextEmbedder](https://reference.groupdocs.com/search/net/groupdocs.ai/itextembedder/) interface of the `GroupDocs.AI` namespace. The interface has three members:
 
 | Member | Description |
 | --- | --- |
-| [ModelId](https://reference.groupdocs.com/search/net/groupdocs.search.ai/itextembedder/modelid/) | The identifier of the model, for example its name with its version: a text of 1 to 256 characters. The index remembers it. |
-| [Dimension](https://reference.groupdocs.com/search/net/groupdocs.search.ai/itextembedder/dimension/) | The number of the components of a vector, from 1 to 8192. |
-| [Embed](https://reference.groupdocs.com/search/net/groupdocs.search.ai/itextembedder/embed/) | Converts texts into vectors, in the order of the texts. The second argument, a value of the [EmbeddingPurpose](https://reference.groupdocs.com/search/net/groupdocs.search.ai/embeddingpurpose/) enumeration, tells whether the texts are queries or passages of documents: many models convert them differently. The vectors may have any length, because the index compares their directions. |
+| [ModelId](https://reference.groupdocs.com/search/net/groupdocs.ai/itextembedder/modelid/) | The identifier of the model, for example its name with its version: a text of 1 to 256 characters. The index remembers it. |
+| [Dimension](https://reference.groupdocs.com/search/net/groupdocs.ai/itextembedder/dimension/) | The number of the components of a vector, from 1 to 8192. |
+| [Embed](https://reference.groupdocs.com/search/net/groupdocs.ai/itextembedder/embed/) | Converts texts into vectors, in the order of the texts. The second argument, a value of the [EmbeddingPurpose](https://reference.groupdocs.com/search/net/groupdocs.ai/embeddingpurpose/) enumeration, tells whether the texts are queries or passages of documents: many models convert them differently. The vectors may have any length, because the index compares their directions. |
 
 The members can be called by several threads at the same time: a search converts a query while the documents are encoded.
 
@@ -254,7 +254,7 @@ index.AI.Encode();
 RankedSearchResult result = index.AI.Search("how to end a rental agreement early");
 ```
 
-An index gives up to 64 texts in a call of the [Embed](https://reference.groupdocs.com/search/net/groupdocs.search.ai/itextembedder/embed/) method. If the service limits the number of the texts of a request, send them in parts.
+An index gives up to 64 texts in a call of the [Embed](https://reference.groupdocs.com/search/net/groupdocs.ai/itextembedder/embed/) method. If the service limits the number of the texts of a request, send them in parts.
 
 ## What to expect
 

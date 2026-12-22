@@ -10,7 +10,7 @@ hideChildren: False
 ---
 The [Ask](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/ask/) method of the [IndexAI](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/) class answers a question by the documents of an index. The index finds the passages that are relevant to the question, a [language model]({{< ref "search/net/developer-guide/advanced-usage/ai-search/language-models.md" >}}) writes the answer by them, and the index checks the answer: every statement of the answer has a quote, and every quote is found in the text of a document.
 
-A language model can write a statement that no document supports. The [Ask](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/ask/) method does not let such a statement into the answer: the text of the answer is made only of the statements whose quotes the index has found in the documents, and each statement refers to its citation, which the reader can open and check.
+A language model can write a statement that no document supports. The [Ask](https://reference.groupdocs.com/search/net/groupdocs.search.ai/indexai/ask/) method does not let a statement without a source into the answer: the text of the answer is made only of the statements whose quotes the index has found in the documents, and each statement refers to its citation, which the reader can open and check. The index checks that a quote is in a document; it does not check that the statement follows from its quote. A model can draw a wrong conclusion from a right quote, for example name another amount than the quote has, so show the quotes together with the answer.
 
 ## How a question is answered
 

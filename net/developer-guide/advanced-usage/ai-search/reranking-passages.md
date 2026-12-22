@@ -89,7 +89,7 @@ A query and a passage that together are longer than the limit of the network, us
 
 ## Reranker of your application or of a service
 
-Any reranker can be connected by an implementation of the [IReranker](https://reference.groupdocs.com/search/net/groupdocs.search.ai/ireranker/) interface. Its only method, [Score](https://reference.groupdocs.com/search/net/groupdocs.search.ai/ireranker/score/), takes the text of a query and the texts of passages and returns the scores of the passages in their order: the greater the score, the more relevant the passage. The method can be called by several threads at the same time.
+Any reranker can be connected by an implementation of the [IReranker](https://reference.groupdocs.com/search/net/groupdocs.ai/ireranker/) interface of the `GroupDocs.AI` namespace. Its only method, [Score](https://reference.groupdocs.com/search/net/groupdocs.ai/ireranker/score/), takes the text of a query and the texts of passages and returns the scores of the passages in their order: the greater the score, the more relevant the passage. The method can be called by several threads at the same time.
 
 **C#**
 

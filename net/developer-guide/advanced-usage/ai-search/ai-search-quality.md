@@ -117,7 +117,7 @@ Notes:
 
 Some properties of the functions of a language model do not depend on the model and need no measurement:
 
-*   **Answers with citations.** Every statement of the text of an answer has a quote that is found in the text of a document.
+*   **Answers with citations.** Every statement of the text of an answer has a quote that is found in the text of a document. That the statement follows from its quote is not checked: it depends on the model.
 *   **Translation of requests.** The returned query is parsed by the parser of the index and can be searched in it.
 *   **Suggestion of synonyms.** Every suggested synonym is one word by the rules of the index, the pair is not in the dictionary yet, and at least one word of the pair is in the documents.
 *   **Sorting into categories.** A decision of the index channels below the threshold of confidence is not accepted.
